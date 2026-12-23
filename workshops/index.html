@@ -4,6 +4,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    // Set the theme before anything is drawn: saved choice first, then the system setting
+    document.documentElement.dataset.theme = localStorage.getItem("theme")
+      || (matchMedia("(prefers-color-scheme: light)").matches ? "ieee-light" : "ieee");
+  </script>
   <title>Workshops | IEEE-RVU Student Branch</title>
   <meta name="description" content="Hands-on workshops and talks run by the IEEE Student Branch at RV University." />
   <link rel="canonical" href="https://ieee-rvu.org.in/workshops/" />
@@ -20,25 +25,20 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Oxanium:wght@400..700&display=swap" />
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Oxanium:wght@400..700&display=swap" />
   <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=airwave,arrow_forward,article,badge,calendar_month,checklist,code,computer,connect_without_contact,diversity_3,domain,download,engineering,event,expand_more,flight,group,group_add,groups,handshake,how_to_reg,interests,library_books,lightbulb,mail,menu,open_in_new,person_add,person_search,public,radar,rocket_launch,school,shield,smart_toy,trending_up,web,work&display=block" />
-  <link rel="stylesheet" href="/style.css" />
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=airwave,arrow_forward,badge,close,code,computer,connect_without_contact,dark_mode,diversity_3,download,engineering,event,expand_more,flight,group,group_add,groups,handshake,library_books,light_mode,lightbulb,mail,menu,open_in_new,person_search,public,radar,rocket_launch,school,shield,smart_toy,trending_up,work&display=block" />
   <link rel="stylesheet" href="/output.css" />
 </head>
 
-<body class="flex min-h-screen flex-col bg-base-100">
-  <header class="sticky top-0 z-50 border-b border-base-300 bg-base-100/80 backdrop-blur-md">
-    <nav class="navbar container mx-auto px-4" aria-label="Main">
-      <div class="navbar-start w-auto grow lg:w-1/2">
-        <a href="/">
-          <img src="/logo-light.svg" class="h-9 w-auto" width="197" height="36" alt="RV University IEEE Student Branch, home" />
-        </a>
-      </div>
-      <div class="navbar-center hidden gap-1 lg:flex">
+<body class="flex min-h-screen flex-col bg-base-100 pt-5 text-base-content md:pt-9">
+  <header class="sticky top-5 z-50 mx-auto w-full max-w-[84rem] px-5 md:px-10">
+    <nav class="flex items-center justify-between gap-2 rounded-full border border-base-300 bg-base-100 py-2.5 pr-2.5 pl-5 md:pl-6" aria-label="Main">
+      <a href="/" class="shrink-0"><img src="/logo-light.svg" class="on-dark h-7 w-auto md:h-10" width="219" height="40" alt="RV University IEEE Student Branch, home" /><img src="/logo-2.svg" class="on-light h-7 w-auto md:h-10" width="219" height="40" alt="RV University IEEE Student Branch, home" /></a>
+      <div class="hidden items-center lg:flex">
         <a class="nav-link" href="/about/">About</a>
         <div class="dropdown dropdown-center">
-          <button type="button" class="nav-link text-primary">Activities <span aria-hidden="true" class="icon text-xl">expand_more</span></button>
+          <button type="button" class="nav-link active">Activities <span aria-hidden="true" class="icon text-xl">expand_more</span></button>
           <ul tabindex="-1" class="nav-menu menu dropdown-content">
             <li><a href="/events/">Events</a></li>
             <li><a href="/workshops/" aria-current="page">Workshops</a></li>
@@ -55,199 +55,158 @@
         </div>
         <a class="nav-link" href="/execom/">EXECOM</a>
       </div>
-      <div class="navbar-end w-auto gap-2 lg:w-1/2">
-        <a class="btn btn-primary btn-sm hidden sm:inline-flex" href="/joinus/">Join us</a>
-        <div class="dropdown dropdown-end lg:hidden">
-          <button type="button" class="btn btn-ghost btn-square" aria-label="Open menu"><span aria-hidden="true" class="icon">menu</span></button>
-          <ul tabindex="-1" class="nav-menu menu dropdown-content w-64">
-            <li><a href="/about/">About</a></li>
-            <li>
-              <span class="menu-title">Activities</span>
-              <ul>
-                <li><a href="/events/">Events</a></li>
-                <li><a href="/workshops/" aria-current="page">Workshops</a></li>
-              </ul>
-            </li>
-            <li>
-              <span class="menu-title">Societies</span>
-              <ul>
-                <li><a href="/societies/">All societies</a></li>
-                <li><a href="/societies/cs/">Computer Society</a></li>
-                <li><a href="/societies/wie/">Women In Engineering</a></li>
-                <li><a href="/societies/aess/">AESS</a></li>
-              </ul>
-            </li>
-            <li><a href="/execom/">EXECOM</a></li>
-            <li><a href="/joinus/">Join us</a></li>
-          </ul>
-        </div>
+      <div class="flex items-center gap-2">
+        <button type="button" class="btn-round" data-theme-toggle aria-label="Switch between light and dark theme"><span aria-hidden="true" class="icon on-dark">light_mode</span><span aria-hidden="true" class="icon on-light">dark_mode</span></button>
+        <a class="btn btn-primary hidden h-12 px-7 text-base sm:inline-flex" href="/joinus/">Join us</a>
+        <button type="button" class="btn-round lg:hidden" popovertarget="mobile-menu" aria-label="Open menu"><span aria-hidden="true" class="icon">menu</span></button>
       </div>
     </nav>
   </header>
 
-  <div id="space-animation" class="page-hero">
-    <div class="relative max-w-3xl">
-      <h1 class="font-display text-3xl font-bold text-white md:text-5xl">Workshops</h1>
-      <p class="mt-4 text-lg text-base-content">Hands-on learning at IEEE SB of RVU</p>
+  <div id="mobile-menu" popover class="mobile-menu">
+    <div class="flex items-center justify-between pl-3">
+      <img src="/logo-light.svg" class="on-dark h-7 w-auto" width="219" height="40" alt="" /><img src="/logo-2.svg" class="on-light h-7 w-auto" width="219" height="40" alt="" />
+      <button type="button" class="btn-round" popovertarget="mobile-menu" popovertargetaction="hide" aria-label="Close menu"><span aria-hidden="true" class="icon">close</span></button>
     </div>
+    <nav class="mt-10 grid gap-8 px-3 pb-10" aria-label="Mobile">
+      <a class="text-4xl font-semibold" href="/about/">About</a>
+      <div>
+        <p class="text-base-content/60">Activities</p>
+        <div class="mt-3 grid gap-3 text-2xl font-medium">
+          <a href="/events/">Events</a>
+          <a href="/workshops/" aria-current="page">Workshops</a>
+        </div>
+      </div>
+      <div>
+        <p class="text-base-content/60">Societies</p>
+        <div class="mt-3 grid gap-3 text-2xl font-medium">
+          <a href="/societies/">All societies</a>
+          <a href="/societies/cs/">Computer Society</a>
+          <a href="/societies/wie/">Women In Engineering</a>
+          <a href="/societies/aess/">AESS</a>
+        </div>
+      </div>
+      <a class="text-4xl font-semibold" href="/execom/">EXECOM</a>
+      <div><a class="btn btn-primary btn-arrow" href="/joinus/">Join us <span aria-hidden="true" class="icon">arrow_forward</span></a></div>
+    </nav>
   </div>
 
-  <!-- Workshops Section -->
-  <main class="container mx-auto p-4 my-12">
-    <section aria-labelledby="workshops-title">
-      <h2 id="workshops-title" class="text-3xl font-bold text-primary text-center mb-6">
-        Hands-On Learning for Tomorrow’s Innovators
-      </h2>
-
-      <!-- Tabs for Upcoming and Completed Workshops -->
-      <div class="mb-6 flex justify-center gap-4">
-        <button id="upcoming-tab" onclick="showTab('upcoming')" class="btn btn-primary" aria-pressed="true">Upcoming</button>
-        <button id="completed-tab" onclick="showTab('completed')" class="btn btn-outline btn-primary" aria-pressed="false">Completed</button>
+  <main>
+  <section id="space-animation" class="panel mx-3 -mt-[4.875rem] md:mx-5 md:-mt-[5.375rem]">
+    <div class="wrap relative flex min-h-[26rem] flex-col justify-end gap-8 pt-40 pb-12 md:min-h-[34rem] md:pb-20 lg:flex-row lg:items-end lg:justify-between">
+      <div class="mr-auto max-w-4xl self-end">
+        <h1 class="hero-title"><span class="block">Workshops</span></h1>
+        <p class="lead mt-6 max-w-2xl">Hands-on learning at IEEE SB of RVU</p>
       </div>
-
-      <!-- Workshops Grid -->
-      <div id="upcoming" class="mx-auto max-w-3xl">
-        <!-- Workshop Card Example -->
-        <article class="card card-border border-base-300 bg-base-200">
-          <div class="card-body">
-            <h2 class="card-title text-2xl font-bold">
-              Discover IEEE: Your Gateway to Innovation and Opportunities!
-            </h2>
-            <p><strong>Date & Time:</strong> 2025-01-31, 4:00 PM - 5:00 PM</p>
-            <p><strong>Venue:</strong> Online Zoom Meet</p>
-            <p class="my-4">
-              This IEEE Membership Drive led by Sujay V. Kulkarni, will
-              provide insights into the benefits of IEEE membership, its
-              global impact, and how can being an IEEE member benefit your
-              career.
-            </p>
-            <div class="my-2">
-              <span class="badge badge-primary">Membership</span>
-              <span class="badge badge-primary badge-outline">Online</span>
-            </div>
-            <details class="mt-4">
-              <summary class="font-semibold">About the Speaker</summary>
-              <p class="pt-2">
-                Mr. Sujay V. Kulkarni is the vice chairperson at IEEE RVU SB,
-                with interests in quantum technology...
-              </p>
+    </div>
+  </section>
+  <section class="wrap section">
+    <h2 class="title reveal mb-10 max-w-4xl">Hands-On Learning for Tomorrow’s Innovators</h2>
+    <div class="segmented mb-12 md:mb-20">
+      <button type="button" data-tab="upcoming" aria-pressed="true">Upcoming</button>
+      <button type="button" data-tab="completed" aria-pressed="false">Completed</button>
+    </div>
+    <div id="upcoming">
+        <article class="tile reveal grid gap-8 md:grid-cols-[16rem_minmax(0,1fr)] md:gap-12 lg:grid-cols-[20rem_minmax(0,1fr)]">
+          <a href="/workshops/images/MembershipDrive.webp" target="_blank" rel="noopener" class="block self-start overflow-hidden rounded-3xl"><img loading="lazy" src="/workshops/images/MembershipDrive.webp" class="w-full" alt="Open the poster for Discover IEEE: Your Gateway to Innovation and Opportunities!" /></a>
+          <div>
+            <ul class="flex flex-wrap gap-2">
+              <li class="rounded-full border border-base-content/25 px-4 py-1.5">Membership</li>
+              <li class="rounded-full border border-base-content/25 px-4 py-1.5">Online</li>
+            </ul>
+            <h3 class="mt-6 text-3xl leading-tight font-semibold md:text-5xl">Discover IEEE: Your Gateway to Innovation and Opportunities!</h3>
+            <dl class="mt-6 grid gap-1 text-lg">
+              <div><dt class="inline font-semibold">Date & Time:</dt> <dd class="inline text-base-content/75">2025-01-31, 4:00 PM - 5:00 PM</dd></div>
+              <div><dt class="inline font-semibold">Venue:</dt> <dd class="inline text-base-content/75">Online Zoom Meet</dd></div>
+            </dl>
+            <p class="lead mt-6">This IEEE Membership Drive led by Sujay V. Kulkarni, will provide insights into the benefits of IEEE membership, its global impact, and how can being an IEEE member benefit your career.</p>
+            <details class="group mt-8 border-t border-base-300 pt-6 text-lg">
+              <summary class="flex cursor-pointer list-none items-center justify-between font-semibold">About the Speaker <span aria-hidden="true" class="icon transition-transform duration-500 group-open:rotate-180">expand_more</span></summary>
+              <p class="mt-4 text-base-content/75">Mr. Sujay V. Kulkarni is the vice chairperson at IEEE RVU SB, with interests in quantum technology...</p>
             </details>
-            <div class="card-actions mt-4">
-              <a href="/workshops/images/MembershipDrive.webp" target="_blank" class="btn btn-outline btn-primary btn-sm">View poster</a>
-            </div>
+          </div>
+        </article>
+    </div>
+
+    <div id="completed" hidden>
+      <div class="grid gap-8 md:gap-12">
+        <article class="tile reveal grid gap-8 md:grid-cols-[16rem_minmax(0,1fr)] md:gap-12 lg:grid-cols-[20rem_minmax(0,1fr)]">
+          <a href="/workshops/images/ShabeerML.webp" target="_blank" rel="noopener" class="block self-start overflow-hidden rounded-3xl"><img loading="lazy" src="/workshops/images/ShabeerML.webp" class="w-full" alt="Open the poster for Deep Model Compression" /></a>
+          <div>
+            <ul class="flex flex-wrap gap-2">
+              <li class="rounded-full border border-base-content/25 px-4 py-1.5">AI/ML</li>
+              <li class="rounded-full border border-base-content/25 px-4 py-1.5">Compression Algorithms</li>
+            </ul>
+            <h3 class="mt-6 text-3xl leading-tight font-semibold md:text-5xl">Deep Model Compression</h3>
+            <dl class="mt-6 grid gap-1 text-lg">
+              <div><dt class="inline font-semibold">Date & Time:</dt> <dd class="inline text-base-content/75">2024-7-31, 3:00 PM - 4:30 PM</dd></div>
+              <div><dt class="inline font-semibold">Venue:</dt> <dd class="inline text-base-content/75">A-101, RVU</dd></div>
+            </dl>
+            <p class="lead mt-6">This talk focuses on deep model compression, reducing model size and complexity for deployment on resource-constrained devices without significant performance loss.</p>
+            <details class="group mt-8 border-t border-base-300 pt-6 text-lg">
+              <summary class="flex cursor-pointer list-none items-center justify-between font-semibold">About the Speaker <span aria-hidden="true" class="icon transition-transform duration-500 group-open:rotate-180">expand_more</span></summary>
+              <p class="mt-4 text-base-content/75">Dr. Shabbeer is a Senior Machine Learning Scientist with expertise in computer vision, neural network compression, and low compute models...</p>
+            </details>
+          </div>
+        </article>
+        <article class="tile reveal grid gap-8 md:grid-cols-[16rem_minmax(0,1fr)] md:gap-12 lg:grid-cols-[20rem_minmax(0,1fr)]">
+          <a href="/workshops/images/AWS.webp" target="_blank" rel="noopener" class="block self-start overflow-hidden rounded-3xl"><img loading="lazy" src="/workshops/images/AWS.webp" class="w-full" alt="Open the poster for AWS Cloud Fundamentals" /></a>
+          <div>
+            <ul class="flex flex-wrap gap-2">
+              <li class="rounded-full border border-base-content/25 px-4 py-1.5">Cloud</li>
+              <li class="rounded-full border border-base-content/25 px-4 py-1.5">AWS</li>
+            </ul>
+            <h3 class="mt-6 text-3xl leading-tight font-semibold md:text-5xl">AWS Cloud Fundamentals</h3>
+            <dl class="mt-6 grid gap-1 text-lg">
+              <div><dt class="inline font-semibold">Date & Time:</dt> <dd class="inline text-base-content/75">2024-10-28, 2:00 PM - 4:30 PM</dd></div>
+              <div><dt class="inline font-semibold">Venue:</dt> <dd class="inline text-base-content/75">ECE Auditorium, RVCE</dd></div>
+            </dl>
+            <p class="lead mt-6">This workshop, led by AWS expert Supreet S. Angadi, offers an in-depth exploration of AWS technologies, focusing on cloud fundamentals and serverless architecture.</p>
+            <details class="group mt-8 border-t border-base-300 pt-6 text-lg">
+              <summary class="flex cursor-pointer list-none items-center justify-between font-semibold">About the Speaker <span aria-hidden="true" class="icon transition-transform duration-500 group-open:rotate-180">expand_more</span></summary>
+              <p class="mt-4 text-base-content/75">Mr. Supreet S. Angadi is a seasoned Startup Solution Architect at Amazon Web Services, with expertise in AI/ML, Generative AI, and serverless technology...</p>
+            </details>
           </div>
         </article>
       </div>
-
-      <!-- Completed Workshops (Initially Hidden) -->
-      <div id="completed" class="hidden grid lg:grid-cols-2 sm:grid-cols-1 gap-8">
-        <!-- Completed Workshop Card Example -->
-        <article class="card card-border border-base-300 bg-base-200">
-          <div class="card-body">
-            <h2 class="card-title text-2xl font-bold">
-              Deep Model Compression
-            </h2>
-            <p><strong>Date & Time:</strong> 2024-7-31, 3:00 PM - 4:30 PM</p>
-            <p><strong>Venue:</strong> A-101, RVU</p>
-            <p class="my-4">
-              This talk focuses on deep model compression, reducing model size
-              and complexity for deployment on resource-constrained devices
-              without significant performance loss.
-            </p>
-            <div class="my-2">
-              <span class="badge badge-outline">Completed</span>
-              <span class="badge badge-primary">AI/ML</span>
-              <span class="badge badge-primary badge-outline">Compression Algorithms</span>
-            </div>
-            <details class="mt-4">
-              <summary class="font-semibold">About the Speaker</summary>
-              <p class="pt-2">
-                Dr. Shabbeer is a Senior Machine Learning Scientist with
-                expertise in computer vision, neural network compression, and
-                low compute models...
-              </p>
-            </details>
-            <div class="card-actions mt-4">
-              <a href="/workshops/images/ShabeerML.webp" target="_blank" class="btn btn-outline btn-primary btn-sm">View poster</a>
-            </div>
-          </div>
-        </article>
-        <article class="card card-border border-base-300 bg-base-200">
-          <div class="card-body">
-            <h2 class="card-title text-2xl font-bold">
-              AWS Cloud Fundamentals
-            </h2>
-            <p><strong>Date & Time:</strong> 2024-10-28, 2:00 PM - 4:30 PM</p>
-            <p><strong>Venue:</strong> ECE Auditorium, RVCE</p>
-            <p class="my-4">
-              This workshop, led by AWS expert Supreet S. Angadi, offers an
-              in-depth exploration of AWS technologies, focusing on cloud
-              fundamentals and serverless architecture.
-            </p>
-            <div class="my-2">
-              <span class="badge badge-primary">Cloud</span>
-              <span class="badge badge-primary badge-outline">AWS</span>
-            </div>
-            <details class="mt-4">
-              <summary class="font-semibold">About the Speaker</summary>
-              <p class="pt-2">
-                Mr. Supreet S. Angadi is a seasoned Startup Solution Architect
-                at Amazon Web Services, with expertise in AI/ML, Generative
-                AI, and serverless technology...
-              </p>
-            </details>
-            <div class="card-actions mt-4">
-              <a href="/workshops/images/AWS.webp" target="_blank" class="btn btn-outline btn-primary btn-sm">View poster</a>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
+    </div>
+  </section>
   </main>
 
-  <!-- Footer Section -->
-  <footer class="mt-auto border-t border-base-300">
-    <div class="footer grid-cols-2 sm:grid-cols-none sm:footer-horizontal container mx-auto px-4 py-12">
-      <aside class="col-span-2 sm:col-span-1">
-        <img src="/logo-light.svg" class="h-12 w-auto" width="263" height="48" loading="lazy" alt="RV University IEEE Student Branch" />
-        <p class="max-w-xs text-base-content/70">Advancing engineering, science and technology at RV University.</p>
-      </aside>
-      <nav aria-label="Explore">
-        <h2 class="footer-title">Explore</h2>
-        <a class="link link-hover" href="/about/">About</a>
-        <a class="link link-hover" href="/events/">Events</a>
-        <a class="link link-hover" href="/workshops/">Workshops</a>
-        <a class="link link-hover" href="/execom/">EXECOM</a>
-        <a class="link link-hover" href="/joinus/">Join us</a>
-      </nav>
-      <nav aria-label="Societies">
-        <h2 class="footer-title">Societies</h2>
-        <a class="link link-hover" href="/societies/">All societies</a>
-        <a class="link link-hover" href="/societies/cs/">Computer Society</a>
-        <a class="link link-hover" href="/societies/wie/">Women In Engineering</a>
-        <a class="link link-hover" href="/societies/aess/">AESS</a>
-      </nav>
-      <nav aria-label="Contact" class="col-span-2 sm:col-span-1">
-        <h2 class="footer-title">Contact</h2>
-        <a class="link link-hover inline-flex items-center gap-2" href="mailto:ieee@rvu.edu.in"><span aria-hidden="true" class="icon text-xl">mail</span> ieee@rvu.edu.in</a>
-        <a class="link link-hover inline-flex items-center gap-2" href="https://www.instagram.com/ieee.rvu"><span aria-hidden="true" class="icon-instagram size-5"></span> Instagram</a>
-        <a class="link link-hover inline-flex items-center gap-2" href="https://www.linkedin.com/company/ieee-rvu/"><span aria-hidden="true" class="icon-linkedin size-5"></span> LinkedIn</a>
-      </nav>
+  <footer data-theme="ieee" class="panel mx-3 mt-auto mb-3 md:mx-5 md:mb-5">
+    <div class="wrap py-14 md:py-24">
+      <div class="grid grid-cols-2 gap-12 lg:grid-cols-[2fr_1fr_1fr]">
+        <div class="col-span-2 lg:col-span-1">
+          <img src="/logo-light.svg" class="h-14 w-auto" width="307" height="56" loading="lazy" alt="RV University IEEE Student Branch" />
+          <p class="mt-6 max-w-sm text-lg text-base-content/75">Advancing engineering, science and technology at RV University.</p>
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a class="btn-round" href="https://www.instagram.com/ieee.rvu" aria-label="Instagram"><span class="icon-instagram size-5"></span></a>
+            <a class="btn-round" href="https://www.linkedin.com/company/ieee-rvu/" aria-label="LinkedIn"><span class="icon-linkedin size-5"></span></a>
+            <a class="btn-round" href="mailto:ieee@rvu.edu.in" aria-label="Email"><span aria-hidden="true" class="icon text-xl">mail</span></a>
+            <a class="text-lg hover:text-accent" href="mailto:ieee@rvu.edu.in">ieee@rvu.edu.in</a>
+          </div>
+        </div>
+        <nav aria-label="Explore" class="grid content-start gap-3">
+          <h2 class="mb-2 text-base-content/60">Explore</h2>
+          <a class="w-fit text-lg hover:text-accent" href="/about/">About</a>
+          <a class="w-fit text-lg hover:text-accent" href="/events/">Events</a>
+          <a class="w-fit text-lg hover:text-accent" href="/workshops/">Workshops</a>
+          <a class="w-fit text-lg hover:text-accent" href="/execom/">EXECOM</a>
+          <a class="w-fit text-lg hover:text-accent" href="/joinus/">Join us</a>
+        </nav>
+        <nav aria-label="Societies" class="grid content-start gap-3">
+          <h2 class="mb-2 text-base-content/60">Societies</h2>
+          <a class="w-fit text-lg hover:text-accent" href="/societies/">All societies</a>
+          <a class="w-fit text-lg hover:text-accent" href="/societies/cs/">Computer Society</a>
+          <a class="w-fit text-lg hover:text-accent" href="/societies/wie/">Women In Engineering</a>
+          <a class="w-fit text-lg hover:text-accent" href="/societies/aess/">AESS</a>
+        </nav>
+      </div>
+      <p class="mt-14 border-t border-base-300 pt-8 text-base-content/60">Copyright © 2026 - All rights reserved</p>
     </div>
-    <p class="border-t border-base-300 px-4 py-6 text-center text-sm text-base-content/70">Copyright © 2026 - All rights reserved</p>
   </footer>
+  <script src="/site.js"></script>
   <script src="/space-animation.js"></script>
 </body>
-<script>
-  function showTab(tab) {
-    for (const name of ["upcoming", "completed"]) {
-      const active = name === tab;
-      const button = document.getElementById(name + "-tab");
-      document.getElementById(name).classList.toggle("hidden", !active);
-      button.classList.toggle("btn-outline", !active);
-      button.setAttribute("aria-pressed", active);
-    }
-  }
-</script>
 
 </html>

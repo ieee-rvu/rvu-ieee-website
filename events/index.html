@@ -4,6 +4,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    // Set the theme before anything is drawn: saved choice first, then the system setting
+    document.documentElement.dataset.theme = localStorage.getItem("theme")
+      || (matchMedia("(prefers-color-scheme: light)").matches ? "ieee-light" : "ieee");
+  </script>
   <title>Events | IEEE-RVU Student Branch</title>
   <meta name="description" content="Upcoming and completed events by the IEEE Student Branch at RV University, including Vikasya, Argonyx and expert talks." />
   <link rel="canonical" href="https://ieee-rvu.org.in/events/" />
@@ -20,26 +25,21 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Oxanium:wght@400..700&display=swap" />
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Oxanium:wght@400..700&display=swap" />
   <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=airwave,arrow_forward,article,badge,calendar_month,checklist,code,computer,connect_without_contact,diversity_3,domain,download,engineering,event,expand_more,flight,group,group_add,groups,handshake,how_to_reg,interests,library_books,lightbulb,mail,menu,open_in_new,person_add,person_search,public,radar,rocket_launch,school,shield,smart_toy,trending_up,web,work&display=block" />
-  <link rel="stylesheet" href="/style.css" />
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=airwave,arrow_forward,badge,close,code,computer,connect_without_contact,dark_mode,diversity_3,download,engineering,event,expand_more,flight,group,group_add,groups,handshake,library_books,light_mode,lightbulb,mail,menu,open_in_new,person_search,public,radar,rocket_launch,school,shield,smart_toy,trending_up,work&display=block" />
   <link rel="stylesheet" href="/output.css" />
 
 </head>
 
-<body class="flex min-h-screen flex-col bg-base-100">
-  <header class="sticky top-0 z-50 border-b border-base-300 bg-base-100/80 backdrop-blur-md">
-    <nav class="navbar container mx-auto px-4" aria-label="Main">
-      <div class="navbar-start w-auto grow lg:w-1/2">
-        <a href="/">
-          <img src="/logo-light.svg" class="h-9 w-auto" width="197" height="36" alt="RV University IEEE Student Branch, home" />
-        </a>
-      </div>
-      <div class="navbar-center hidden gap-1 lg:flex">
+<body class="flex min-h-screen flex-col bg-base-100 pt-5 text-base-content md:pt-9">
+  <header class="sticky top-5 z-50 mx-auto w-full max-w-[84rem] px-5 md:px-10">
+    <nav class="flex items-center justify-between gap-2 rounded-full border border-base-300 bg-base-100 py-2.5 pr-2.5 pl-5 md:pl-6" aria-label="Main">
+      <a href="/" class="shrink-0"><img src="/logo-light.svg" class="on-dark h-7 w-auto md:h-10" width="219" height="40" alt="RV University IEEE Student Branch, home" /><img src="/logo-2.svg" class="on-light h-7 w-auto md:h-10" width="219" height="40" alt="RV University IEEE Student Branch, home" /></a>
+      <div class="hidden items-center lg:flex">
         <a class="nav-link" href="/about/">About</a>
         <div class="dropdown dropdown-center">
-          <button type="button" class="nav-link text-primary">Activities <span aria-hidden="true" class="icon text-xl">expand_more</span></button>
+          <button type="button" class="nav-link active">Activities <span aria-hidden="true" class="icon text-xl">expand_more</span></button>
           <ul tabindex="-1" class="nav-menu menu dropdown-content">
             <li><a href="/events/" aria-current="page">Events</a></li>
             <li><a href="/workshops/">Workshops</a></li>
@@ -56,282 +56,181 @@
         </div>
         <a class="nav-link" href="/execom/">EXECOM</a>
       </div>
-      <div class="navbar-end w-auto gap-2 lg:w-1/2">
-        <a class="btn btn-primary btn-sm hidden sm:inline-flex" href="/joinus/">Join us</a>
-        <div class="dropdown dropdown-end lg:hidden">
-          <button type="button" class="btn btn-ghost btn-square" aria-label="Open menu"><span aria-hidden="true" class="icon">menu</span></button>
-          <ul tabindex="-1" class="nav-menu menu dropdown-content w-64">
-            <li><a href="/about/">About</a></li>
-            <li>
-              <span class="menu-title">Activities</span>
-              <ul>
-                <li><a href="/events/" aria-current="page">Events</a></li>
-                <li><a href="/workshops/">Workshops</a></li>
-              </ul>
-            </li>
-            <li>
-              <span class="menu-title">Societies</span>
-              <ul>
-                <li><a href="/societies/">All societies</a></li>
-                <li><a href="/societies/cs/">Computer Society</a></li>
-                <li><a href="/societies/wie/">Women In Engineering</a></li>
-                <li><a href="/societies/aess/">AESS</a></li>
-              </ul>
-            </li>
-            <li><a href="/execom/">EXECOM</a></li>
-            <li><a href="/joinus/">Join us</a></li>
-          </ul>
-        </div>
+      <div class="flex items-center gap-2">
+        <button type="button" class="btn-round" data-theme-toggle aria-label="Switch between light and dark theme"><span aria-hidden="true" class="icon on-dark">light_mode</span><span aria-hidden="true" class="icon on-light">dark_mode</span></button>
+        <a class="btn btn-primary hidden h-12 px-7 text-base sm:inline-flex" href="/joinus/">Join us</a>
+        <button type="button" class="btn-round lg:hidden" popovertarget="mobile-menu" aria-label="Open menu"><span aria-hidden="true" class="icon">menu</span></button>
       </div>
     </nav>
   </header>
 
-  <div id="space-animation" class="page-hero">
-    <div class="relative max-w-3xl">
-      <h1 class="font-display text-3xl font-bold text-white md:text-5xl">Innovate with IEEE: Events</h1>
-      <p class="mt-4 text-lg text-base-content">Explore and engage with our latest IEEE events</p>
+  <div id="mobile-menu" popover class="mobile-menu">
+    <div class="flex items-center justify-between pl-3">
+      <img src="/logo-light.svg" class="on-dark h-7 w-auto" width="219" height="40" alt="" /><img src="/logo-2.svg" class="on-light h-7 w-auto" width="219" height="40" alt="" />
+      <button type="button" class="btn-round" popovertarget="mobile-menu" popovertargetaction="hide" aria-label="Close menu"><span aria-hidden="true" class="icon">close</span></button>
     </div>
+    <nav class="mt-10 grid gap-8 px-3 pb-10" aria-label="Mobile">
+      <a class="text-4xl font-semibold" href="/about/">About</a>
+      <div>
+        <p class="text-base-content/60">Activities</p>
+        <div class="mt-3 grid gap-3 text-2xl font-medium">
+          <a href="/events/" aria-current="page">Events</a>
+          <a href="/workshops/">Workshops</a>
+        </div>
+      </div>
+      <div>
+        <p class="text-base-content/60">Societies</p>
+        <div class="mt-3 grid gap-3 text-2xl font-medium">
+          <a href="/societies/">All societies</a>
+          <a href="/societies/cs/">Computer Society</a>
+          <a href="/societies/wie/">Women In Engineering</a>
+          <a href="/societies/aess/">AESS</a>
+        </div>
+      </div>
+      <a class="text-4xl font-semibold" href="/execom/">EXECOM</a>
+      <div><a class="btn btn-primary btn-arrow" href="/joinus/">Join us <span aria-hidden="true" class="icon">arrow_forward</span></a></div>
+    </nav>
   </div>
 
-
-  <div class="container mx-auto px-4 py-8">
-    <h2 class="text-3xl font-bold text-primary text-center mb-6">
-      Our Latest Events
-    </h2>
-
-    <!-- Toggle Buttons -->
-    <div class="flex justify-center gap-4 mb-6">
-      <button id="upcoming-tab" onclick="showTab('upcoming')" class="btn btn-primary" aria-pressed="true">
-        Upcoming
-      </button>
-      <button id="completed-tab" onclick="showTab('completed')" class="btn btn-outline btn-primary" aria-pressed="false">
-        Completed
-      </button>
+  <main>
+  <section id="space-animation" class="panel mx-3 -mt-[4.875rem] md:mx-5 md:-mt-[5.375rem]">
+    <div class="wrap relative flex min-h-[26rem] flex-col justify-end gap-8 pt-40 pb-12 md:min-h-[34rem] md:pb-20 lg:flex-row lg:items-end lg:justify-between">
+      <div class="mr-auto max-w-4xl self-end">
+        <h1 class="hero-title"><span class="block">Innovate with IEEE: Events</span></h1>
+        <p class="lead mt-6 max-w-2xl">Explore and engage with our latest IEEE events</p>
+      </div>
     </div>
-
-    <!-- Upcoming Events Section -->
+  </section>
+  <section class="wrap section">
+    <div class="segmented mb-12 md:mb-20">
+      <button type="button" data-tab="upcoming" aria-pressed="true">Upcoming</button>
+      <button type="button" data-tab="completed" aria-pressed="false">Completed</button>
+    </div>
     <div id="upcoming">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-        <!-- Upcoming Event Carousel -->
-        <div class="event-slides">
-          <div class="event-slide active">
+      <article class="reveal grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
+        <div class="lg:col-span-7">
+          <div class="photo aspect-[3/2]">
             <img loading="lazy" src="/events/images/event4/vikasya.webp" alt="Vikasya 2025 poster" />
           </div>
         </div>
-
-        <div class="card card-border border-base-300 bg-base-200">
-          <div class="card-body">
-            <span aria-hidden="true" class="icon text-4xl text-primary">event</span>
-            <h2 class="card-title text-2xl font-bold mb-2">
-              Vikasya 2025
-            </h2>
-            <p class="text-lg text-base-content/70"><b>Date:</b> April 27, 2025</p>
-            <p class="text-lg text-base-content/70"><b>Time:</b> 8 AM - 6 PM</p>
-            <p class="mt-4 text-base">
-              Get ready to Code. Compete. Conquer. Join VIKASYA, a
-              national-level AI/ML hackathon where innovation meets impact.
-              With a ₹20,000 prize pool up for grabs, this is your chance to
-              build, compete, and shine. Register now and leap into AI/ML
-              excellence!
-              <br />
-            </p>
-            <div class="card-actions mt-4">
-              <a href="/vikasya/" class="btn btn-primary">Event page</a>
-              <a href="/events/Vikasya.pdf" target="_blank" class="btn btn-outline btn-primary">Poster (PDF)</a>
-            </div>
+        <div class="lg:col-span-5">
+          <h2 class="title md:text-5xl">Vikasya 2025</h2>
+          <dl class="mt-6 grid gap-1 text-lg">
+            <div><dt class="inline font-semibold">Date:</dt> <dd class="inline text-base-content/75">April 27, 2025</dd></div>
+            <div><dt class="inline font-semibold">Time:</dt> <dd class="inline text-base-content/75">8 AM - 6 PM</dd></div>
+          </dl>
+          <p class="lead mt-6">Get ready to Code. Compete. Conquer. Join VIKASYA, a national-level AI/ML hackathon where innovation meets impact. With a ₹20,000 prize pool up for grabs, this is your chance to build, compete, and shine. Register now and leap into AI/ML excellence!</p>
+          <div class="mt-10 flex flex-wrap gap-3">
+            <a class="btn btn-primary btn-arrow" href="/vikasya/">Event page <span aria-hidden="true" class="icon">arrow_forward</span></a>
+            <a class="btn btn-line btn-arrow" href="/events/Vikasya.pdf" target="_blank" rel="noopener">Poster (PDF) <span aria-hidden="true" class="icon">download</span></a>
           </div>
         </div>
-      </div>
+      </article>
     </div>
 
-    <!-- Completed Events Section (Initially Hidden) -->
-    <div id="completed" class="hidden space-y-12">
-      <div id="completed-carousel-3" class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-        <div class="event-slides">
-          <div class="event-slide active">
+    <div id="completed" hidden>
+      <div class="grid gap-24 md:gap-36">
+      <article class="reveal grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
+        <div class="lg:col-span-7">
+          <div class="photo aspect-[3/2]">
             <img loading="lazy" src="/events/images/event3/1.webp" alt="Argonyx '24 poster" />
           </div>
         </div>
-
-        <div class="card card-border border-base-300 bg-base-200">
-          <div class="card-body">
-            <span aria-hidden="true" class="icon text-4xl text-primary">event</span>
-            <h2 class="card-title text-2xl font-bold mb-2">
-              ARGONYX '24
-            </h2>
-            <p class="text-lg text-base-content/70">
-              <b>Date:</b> November 16 , 2024 & November 17 , 2024
-            </p>
-            <p class="mt-4 text-base">
-              Get ready to innovate for 24 hours straight! Argonyx '24 is a
-              thrilling hackathon hosted by IEEE RVU SB in association with
-              Viksha - Coding Club and Neural Nexus. Dive into exciting tracks
-              of AI/ML and Web Development, tackle industry-backed challenges,
-              and win big from a ₹40K prize pool. Join us at RV University.
-            </p>
-          </div>
+        <div class="lg:col-span-5">
+          <h2 class="title md:text-5xl">ARGONYX '24</h2>
+          <dl class="mt-6 grid gap-1 text-lg">
+            <div><dt class="inline font-semibold">Date:</dt> <dd class="inline text-base-content/75">November 16, 2024 & November 17, 2024</dd></div>
+          </dl>
+          <p class="lead mt-6">Get ready to innovate for 24 hours straight! Argonyx '24 is a thrilling hackathon hosted by IEEE RVU SB in association with Viksha - Coding Club and Neural Nexus. Dive into exciting tracks of AI/ML and Web Development, tackle industry-backed challenges, and win big from a ₹40K prize pool. Join us at RV University.</p>
         </div>
-      </div>
-      <div id="completed-carousel-1" class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-        <!-- Completed Event 1 Carousel -->
-        <div>
-        <div class="event-slides">
-          <div class="event-slide active">
+      </article>
+      <article class="reveal grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
+        <div class="lg:col-span-7 lg:order-last" data-slides>
+          <div class="photo aspect-[3/2]">
             <img loading="lazy" src="/events/images/event1/1.webp" alt="Logo Design Competition, photo 1" />
+            <img loading="lazy" src="/events/images/event1/2.webp" alt="Logo Design Competition, photo 2" hidden />
+            <img loading="lazy" src="/events/images/event1/3.webp" alt="Logo Design Competition, photo 3" hidden />
+            <img loading="lazy" src="/events/images/event1/4.webp" class="object-contain" alt="Logo Design Competition, photo 4" hidden />
+            <img loading="lazy" src="/events/images/event1/5.webp" alt="Logo Design Competition, photo 5" hidden />
+            <img loading="lazy" src="/events/images/event1/6.webp" alt="Logo Design Competition, photo 6" hidden />
           </div>
-          <div class="event-slide">
-            <img loading="lazy" src="/events/images/event1/2.webp" alt="Logo Design Competition, photo 2" />
-          </div>
-          <div class="event-slide">
-            <img loading="lazy" src="/events/images/event1/3.webp" alt="Logo Design Competition, photo 3" />
-          </div>
-          <div class="event-slide">
-            <img loading="lazy" src="/events/images/event1/4.webp" alt="Logo Design Competition, photo 4" />
-          </div>
-          <div class="event-slide">
-            <img loading="lazy" src="/events/images/event1/5.webp" alt="Logo Design Competition, photo 5" />
-          </div>
-          <div class="event-slide">
-            <img loading="lazy" src="/events/images/event1/6.webp" alt="Logo Design Competition, photo 6" />
+          <div class="slide-nav mt-6 flex justify-center gap-2">
+            <button type="button" aria-label="Show photo 1" aria-pressed="true"></button>
+            <button type="button" aria-label="Show photo 2" aria-pressed="false"></button>
+            <button type="button" aria-label="Show photo 3" aria-pressed="false"></button>
+            <button type="button" aria-label="Show photo 4" aria-pressed="false"></button>
+            <button type="button" aria-label="Show photo 5" aria-pressed="false"></button>
+            <button type="button" aria-label="Show photo 6" aria-pressed="false"></button>
           </div>
         </div>
-        <div class="slide-nav flex justify-center gap-2 pt-4">
-            <button onclick="showSlide('completed-carousel-1', 0)" class="btn btn-sm btn-square btn-primary">
-              1
-            </button>
-            <button onclick="showSlide('completed-carousel-1', 1)" class="btn btn-sm btn-square">
-              2
-            </button>
-            <button onclick="showSlide('completed-carousel-1', 2)" class="btn btn-sm btn-square">
-              3
-            </button>
-            <button onclick="showSlide('completed-carousel-1', 3)" class="btn btn-sm btn-square">
-              4
-            </button>
-            <button onclick="showSlide('completed-carousel-1', 4)" class="btn btn-sm btn-square">
-              5
-            </button>
-            <button onclick="showSlide('completed-carousel-1', 5)" class="btn btn-sm btn-square">
-              6
-            </button>
-          </div>
+        <div class="lg:col-span-5">
+          <h2 class="title md:text-5xl">Logo Design Competition</h2>
+          <dl class="mt-6 grid gap-1 text-lg">
+            <div><dt class="inline font-semibold">Date:</dt> <dd class="inline text-base-content/75">September 17, 2024</dd></div>
+            <div><dt class="inline font-semibold">Time:</dt> <dd class="inline text-base-content/75">5:00 PM</dd></div>
+          </dl>
+          <p class="lead mt-6">The IEEE Student Branch at RV University recently hosted a logo design competition, inviting students to showcase their creativity. Participants submitted designs across four categories: Sustainability and Green Technology, Advancing Education and Knowledge, Multidisciplinary Innovation, and Women Empowerment in Engineering. Winning logos now represent the branch, reflecting its values of innovation and inclusivity.</p>
         </div>
-
-        <div class="card card-border border-base-300 bg-base-200">
-          <div class="card-body">
-            <span aria-hidden="true" class="icon text-4xl text-primary">event</span>
-            <h2 class="card-title text-2xl font-bold mb-2">
-              Logo Design Competition
-            </h2>
-            <p class="text-lg text-base-content/70">
-              <b>Date:</b> September 17, 2024 | <b>Time:</b> 5:00 PM
-            </p>
-            <p class="mt-4 text-base">
-              The IEEE Student Branch at RV University recently hosted a logo
-              design competition, inviting students to showcase their
-              creativity. Participants submitted designs across four
-              categories: Sustainability and Green Technology, Advancing
-              Education and Knowledge, Multidisciplinary Innovation, and Women
-              Empowerment in Engineering. Winning logos now represent the
-              branch, reflecting its values of innovation and inclusivity.
-            </p>
-          </div>
-        </div>
-      </div>
-      <!-- Completed Event 2 Carousel -->
-      <div id="completed-carousel-2" class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-        <div>
-        <div class="event-slides">
-          <div class="event-slide active">
+      </article>
+      <article class="reveal grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
+        <div class="lg:col-span-7" data-slides>
+          <div class="photo aspect-[3/2]">
             <img loading="lazy" src="/events/images/event2/1.webp" alt="Mentor the Mentor, image 1" />
+            <img loading="lazy" src="/events/images/event2/2.webp" class="object-contain" alt="Mentor the Mentor, image 2" hidden />
           </div>
-          <div class="event-slide">
-            <img loading="lazy" src="/events/images/event2/2.webp" alt="Mentor the Mentor, image 2" />
-          </div>
-        </div>
-        <div class="slide-nav flex justify-center gap-2 pt-4">
-            <button onclick="showSlide('completed-carousel-2', 0)" class="btn btn-sm btn-square btn-primary">
-              1
-            </button>
-            <button onclick="showSlide('completed-carousel-2', 1)" class="btn btn-sm btn-square">
-              2
-            </button>
+          <div class="slide-nav mt-6 flex justify-center gap-2">
+            <button type="button" aria-label="Show photo 1" aria-pressed="true"></button>
+            <button type="button" aria-label="Show photo 2" aria-pressed="false"></button>
           </div>
         </div>
-
-        <div class="card card-border border-base-300 bg-base-200">
-          <div class="card-body">
-            <span aria-hidden="true" class="icon text-4xl text-primary">event</span>
-            <h2 class="card-title text-2xl font-bold mb-2">
-              Mentor the Mentor
-            </h2>
-            <p class="text-lg text-base-content/70">
-              <b>Date:</b> July 11, 2024 | <b>Time:</b> 9:30 AM
-            </p>
-            <p class="mt-4 text-base">
-              The IEEE RVU Student Branch organized Mentor the Mentor, a
-              distinguished talk by Dr. Shobha G., focusing on empowering
-              professionals through advanced mentorship strategies. The event
-              provided insights into effective mentoring techniques, fostering
-              leadership and growth in engineering fields, and aimed to
-              inspire attendees with practical skills for career development
-              and beyond.
-            </p>
-          </div>
+        <div class="lg:col-span-5">
+          <h2 class="title md:text-5xl">Mentor the Mentor</h2>
+          <dl class="mt-6 grid gap-1 text-lg">
+            <div><dt class="inline font-semibold">Date:</dt> <dd class="inline text-base-content/75">July 11, 2024</dd></div>
+            <div><dt class="inline font-semibold">Time:</dt> <dd class="inline text-base-content/75">9:30 AM</dd></div>
+          </dl>
+          <p class="lead mt-6">The IEEE RVU Student Branch organized Mentor the Mentor, a distinguished talk by Dr. Shobha G., focusing on empowering professionals through advanced mentorship strategies. The event provided insights into effective mentoring techniques, fostering leadership and growth in engineering fields, and aimed to inspire attendees with practical skills for career development and beyond.</p>
         </div>
+      </article>
       </div>
     </div>
-  </div>
+  </section>
+  </main>
 
-  <!-- Footer -->
-  <footer class="mt-auto border-t border-base-300">
-    <div class="footer grid-cols-2 sm:grid-cols-none sm:footer-horizontal container mx-auto px-4 py-12">
-      <aside class="col-span-2 sm:col-span-1">
-        <img src="/logo-light.svg" class="h-12 w-auto" width="263" height="48" loading="lazy" alt="RV University IEEE Student Branch" />
-        <p class="max-w-xs text-base-content/70">Advancing engineering, science and technology at RV University.</p>
-      </aside>
-      <nav aria-label="Explore">
-        <h2 class="footer-title">Explore</h2>
-        <a class="link link-hover" href="/about/">About</a>
-        <a class="link link-hover" href="/events/">Events</a>
-        <a class="link link-hover" href="/workshops/">Workshops</a>
-        <a class="link link-hover" href="/execom/">EXECOM</a>
-        <a class="link link-hover" href="/joinus/">Join us</a>
-      </nav>
-      <nav aria-label="Societies">
-        <h2 class="footer-title">Societies</h2>
-        <a class="link link-hover" href="/societies/">All societies</a>
-        <a class="link link-hover" href="/societies/cs/">Computer Society</a>
-        <a class="link link-hover" href="/societies/wie/">Women In Engineering</a>
-        <a class="link link-hover" href="/societies/aess/">AESS</a>
-      </nav>
-      <nav aria-label="Contact" class="col-span-2 sm:col-span-1">
-        <h2 class="footer-title">Contact</h2>
-        <a class="link link-hover inline-flex items-center gap-2" href="mailto:ieee@rvu.edu.in"><span aria-hidden="true" class="icon text-xl">mail</span> ieee@rvu.edu.in</a>
-        <a class="link link-hover inline-flex items-center gap-2" href="https://www.instagram.com/ieee.rvu"><span aria-hidden="true" class="icon-instagram size-5"></span> Instagram</a>
-        <a class="link link-hover inline-flex items-center gap-2" href="https://www.linkedin.com/company/ieee-rvu/"><span aria-hidden="true" class="icon-linkedin size-5"></span> LinkedIn</a>
-      </nav>
+  <footer data-theme="ieee" class="panel mx-3 mt-auto mb-3 md:mx-5 md:mb-5">
+    <div class="wrap py-14 md:py-24">
+      <div class="grid grid-cols-2 gap-12 lg:grid-cols-[2fr_1fr_1fr]">
+        <div class="col-span-2 lg:col-span-1">
+          <img src="/logo-light.svg" class="h-14 w-auto" width="307" height="56" loading="lazy" alt="RV University IEEE Student Branch" />
+          <p class="mt-6 max-w-sm text-lg text-base-content/75">Advancing engineering, science and technology at RV University.</p>
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a class="btn-round" href="https://www.instagram.com/ieee.rvu" aria-label="Instagram"><span class="icon-instagram size-5"></span></a>
+            <a class="btn-round" href="https://www.linkedin.com/company/ieee-rvu/" aria-label="LinkedIn"><span class="icon-linkedin size-5"></span></a>
+            <a class="btn-round" href="mailto:ieee@rvu.edu.in" aria-label="Email"><span aria-hidden="true" class="icon text-xl">mail</span></a>
+            <a class="text-lg hover:text-accent" href="mailto:ieee@rvu.edu.in">ieee@rvu.edu.in</a>
+          </div>
+        </div>
+        <nav aria-label="Explore" class="grid content-start gap-3">
+          <h2 class="mb-2 text-base-content/60">Explore</h2>
+          <a class="w-fit text-lg hover:text-accent" href="/about/">About</a>
+          <a class="w-fit text-lg hover:text-accent" href="/events/">Events</a>
+          <a class="w-fit text-lg hover:text-accent" href="/workshops/">Workshops</a>
+          <a class="w-fit text-lg hover:text-accent" href="/execom/">EXECOM</a>
+          <a class="w-fit text-lg hover:text-accent" href="/joinus/">Join us</a>
+        </nav>
+        <nav aria-label="Societies" class="grid content-start gap-3">
+          <h2 class="mb-2 text-base-content/60">Societies</h2>
+          <a class="w-fit text-lg hover:text-accent" href="/societies/">All societies</a>
+          <a class="w-fit text-lg hover:text-accent" href="/societies/cs/">Computer Society</a>
+          <a class="w-fit text-lg hover:text-accent" href="/societies/wie/">Women In Engineering</a>
+          <a class="w-fit text-lg hover:text-accent" href="/societies/aess/">AESS</a>
+        </nav>
+      </div>
+      <p class="mt-14 border-t border-base-300 pt-8 text-base-content/60">Copyright © 2026 - All rights reserved</p>
     </div>
-    <p class="border-t border-base-300 px-4 py-6 text-center text-sm text-base-content/70">Copyright © 2026 - All rights reserved</p>
   </footer>
+  <script src="/site.js"></script>
   <script src="/space-animation.js"></script>
-  <script>
-    function showTab(tab) {
-      for (const name of ["upcoming", "completed"]) {
-        const active = name === tab;
-        const button = document.getElementById(name + "-tab");
-        document.getElementById(name).classList.toggle("hidden", !active);
-        button.classList.toggle("btn-outline", !active);
-        button.setAttribute("aria-pressed", active);
-      }
-    }
-
-    function showSlide(carouselId, n) {
-      const carousel = document.getElementById(carouselId);
-      carousel.querySelectorAll(".event-slide").forEach((slide, i) => slide.classList.toggle("active", i === n));
-      carousel.querySelectorAll(".slide-nav button").forEach((button, i) => button.classList.toggle("btn-primary", i === n));
-    }
-  </script>
 </body>
 
 </html>

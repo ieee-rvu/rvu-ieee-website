@@ -4,6 +4,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    // Set the theme before anything is drawn: saved choice first, then the system setting
+    document.documentElement.dataset.theme = localStorage.getItem("theme")
+      || (matchMedia("(prefers-color-scheme: light)").matches ? "ieee-light" : "ieee");
+  </script>
   <title>Page not found | IEEE-RVU Student Branch</title>
   <meta name="robots" content="noindex" />
   <script>
@@ -12,21 +17,19 @@
     if (old) location.replace("/" + old[1] + "/" + location.search + location.hash);
   </script>
   <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Oxanium:wght@400..700&display=swap" />
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Oxanium:wght@400..700&display=swap" />
   <link rel="stylesheet" href="/output.css" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon_io/favicon-32x32.png" />
 </head>
 
-<body class="bg-base-100">
-  <div class="hero min-h-screen">
-    <div class="hero-content text-center">
-      <div class="max-w-md">
-        <h1 class="mb-5 font-display text-5xl font-bold text-primary">404</h1>
-        <p class="mb-5 text-lg text-white">This page does not exist or has moved.</p>
-        <a class="btn btn-outline btn-primary" href="/">Go home</a>
-      </div>
+<body class="bg-base-100 p-3 text-base-content md:p-5">
+  <main class="panel grid min-h-[calc(100svh-1.5rem)] place-items-center p-8 text-center md:min-h-[calc(100svh-2.5rem)]">
+    <div>
+      <h1 class="font-display text-8xl font-semibold text-accent md:text-[12rem]">404</h1>
+      <p class="lead mt-6">This page does not exist or has moved.</p>
+      <a class="btn btn-primary mt-10 h-14 px-8 text-lg" href="/">Go home</a>
     </div>
-  </div>
+  </main>
 </body>
 
 </html>

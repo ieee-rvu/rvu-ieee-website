@@ -7,8 +7,10 @@
   themes: false;
 }
 
-/* Colour roles: base-100 page, base-200 cards and menus, base-300 borders,
-   base-content text (use /70 for muted), primary gold for actions and icons */
+/* Colour roles, the same in both themes:
+   base-100 page, base-200 cards and menus, base-300 borders, base-content text
+   primary  gold fill, for buttons
+   accent   gold for text and icons, darker in the light theme so it stays readable */
 @plugin "daisyui/theme" {
   name: "ieee";
   default: true;
@@ -33,11 +35,44 @@
   --color-warning-content: #150900;
   --color-error: #ef4444;
   --color-error-content: #140202;
-  --radius-selector: 0.5rem;
-  --radius-field: 0.5rem;
-  --radius-box: 1rem;
+  --radius-selector: 9999px;
+  --radius-field: 9999px;
+  --radius-box: 2rem;
   --size-selector: 0.25rem;
-  --size-field: 0.25rem;
+  --size-field: 0.28rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@plugin "daisyui/theme" {
+  name: "ieee-light";
+  color-scheme: light;
+  --color-base-100: #f3f5f5;
+  --color-base-200: #ffffff;
+  --color-base-300: #d3dcdf;
+  --color-base-content: #1a2e37;
+  --color-primary: #d2a85c;
+  --color-primary-content: #100a03;
+  --color-secondary: #4b626c;
+  --color-secondary-content: #ffffff;
+  --color-accent: #815c18;
+  --color-accent-content: #ffffff;
+  --color-neutral: #243b45;
+  --color-neutral-content: #e8edef;
+  --color-info: #3b82f6;
+  --color-info-content: #010615;
+  --color-success: #22c55e;
+  --color-success-content: #000e03;
+  --color-warning: #f59e0b;
+  --color-warning-content: #150900;
+  --color-error: #ef4444;
+  --color-error-content: #140202;
+  --radius-selector: 9999px;
+  --radius-field: 9999px;
+  --radius-box: 2rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.28rem;
   --border: 1px;
   --depth: 0;
   --noise: 0;
@@ -45,83 +80,194 @@
 
 @theme {
   --font-sans: "Oxanium", sans-serif;
-  /* Main page title only */
   --font-display: "Orbitron", sans-serif;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 7rem;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
 }
 
 @layer components {
-  .page-hero {
-    @apply relative flex min-h-[320px] text-balance items-center justify-center overflow-hidden px-4 py-16 text-center;
-    background: linear-gradient(var(--color-base-200), var(--color-base-100));
+  .wrap {
+    @apply mx-auto w-full max-w-[84rem] px-5 md:px-10;
   }
 
-  .page-hero-home {
-    @apply min-h-[60vh];
-    background: none;
+  .section {
+    @apply py-16 md:py-28;
   }
 
-  .page-hero canvas {
+  .title {
+    @apply text-4xl leading-[1.05] font-semibold tracking-tight md:text-6xl;
+  }
+
+  .lead {
+    @apply text-lg leading-relaxed text-base-content/75 md:text-xl;
+  }
+
+  /* Heading on the left third, content on the right */
+  .split {
+    @apply grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16;
+  }
+
+  /* Rounded panel, navy in dark and white in light. Add data-theme="ieee" to keep it navy in both */
+  .panel {
+    @apply relative overflow-hidden rounded-[2rem] text-base-content md:rounded-[3rem];
+    background: linear-gradient(160deg, #1a2e37, #0b161b 75%);
+  }
+
+  .panel canvas {
     @apply absolute inset-0;
   }
 
-  .nav-link {
-    @apply inline-flex cursor-pointer items-center rounded-field px-3 py-2 text-sm text-base-content/80 transition-colors hover:text-white;
+  [data-theme="ieee-light"] .panel:not([data-theme]) {
+    @apply border border-base-300 bg-base-200 bg-none;
   }
 
-  .nav-link[aria-current] {
-    @apply text-primary;
+  /* The stars are drawn white, so this makes them black */
+  [data-theme="ieee-light"] .panel canvas {
+    filter: invert(1);
+  }
+
+  .hero-title {
+    @apply font-display leading-[1.05] font-semibold;
+    font-size: clamp(1.9rem, 5.4vw, 5rem);
+  }
+
+  .hero-title-home {
+    font-size: clamp(2.1rem, 7vw, 6.5rem);
+  }
+
+  .tile {
+    @apply rounded-box border border-base-300 bg-base-200 p-7 md:p-10;
+  }
+
+  /* Buttons: a pill with the arrow in its own circle. The ! is needed to beat daisyUI .btn */
+  .btn-arrow {
+    @apply h-auto! gap-3! py-2! pr-2! pl-6! text-base! md:gap-5! md:pl-7! md:text-lg! font-semibold;
+  }
+
+  .btn-arrow > .icon {
+    @apply grid size-10 place-items-center rounded-full bg-primary-content text-primary;
+    transition: rotate 500ms var(--ease-out-expo);
+  }
+
+  .btn-arrow:hover > .icon {
+    rotate: -45deg;
+  }
+
+  .btn-line {
+    @apply border-base-content/30! bg-transparent! text-base-content! hover:border-base-content!;
+  }
+
+  .btn-line > .icon {
+    @apply bg-base-content/10 text-base-content;
+  }
+
+  /* Icons without a direction stay upright */
+  .btn-line:hover > .icon {
+    rotate: 0deg;
+    @apply bg-primary text-primary-content;
+  }
+
+  .btn-navy {
+    @apply border-transparent! bg-[#1a2e37]! text-white!;
+  }
+
+  .btn-round {
+    @apply grid size-12 shrink-0 cursor-pointer place-items-center rounded-full border border-base-content/25 transition-colors duration-300 hover:border-primary hover:bg-primary hover:text-primary-content;
+  }
+
+  /* Full-width rows with a hairline between them */
+  .row {
+    @apply grid items-center gap-x-8 gap-y-3 border-t border-base-300 py-8 last:border-b md:grid-cols-[4rem_minmax(0,5fr)_minmax(0,6fr)_3rem] md:py-10;
+  }
+
+  .row h3 {
+    @apply text-2xl font-semibold md:text-4xl;
+  }
+
+  a.row > * {
+    transition: translate 500ms var(--ease-out-expo), color 300ms;
+  }
+
+  a.row:hover > h3 {
+    @apply text-accent;
+    translate: 0.75rem 0;
+  }
+
+  a.row:hover > .icon:last-child {
+    translate: 0.5rem 0;
+  }
+
+  .segmented {
+    @apply inline-flex gap-1 rounded-full border border-base-300 bg-base-200 p-1.5;
+  }
+
+  .segmented button {
+    @apply cursor-pointer rounded-full px-6 py-3 font-semibold transition-colors duration-300 hover:text-accent;
+  }
+
+  .segmented button[aria-pressed="true"] {
+    @apply bg-primary text-primary-content;
+  }
+
+  .photo {
+    @apply overflow-hidden rounded-[2rem] border border-base-300 bg-base-200 md:rounded-[2.5rem];
+  }
+
+  .photo img {
+    @apply size-full object-cover;
+    transition: scale 900ms var(--ease-out-expo);
+  }
+
+  a:hover > .photo img {
+    scale: 1.03;
+  }
+
+  .slide-nav button {
+    @apply h-3 w-8 cursor-pointer rounded-full bg-base-content/20 transition-all duration-300 hover:bg-base-content/40;
+  }
+
+  .slide-nav button[aria-pressed="true"] {
+    @apply w-14 bg-primary;
+  }
+
+  .nav-link {
+    @apply inline-flex cursor-pointer items-center rounded-full px-4 py-2.5 font-medium text-base-content/75 transition-colors duration-300 hover:text-base-content;
+  }
+
+  .nav-link[aria-current],
+  .nav-link.active {
+    @apply text-accent;
   }
 
   .nav-menu {
-    @apply z-10 mt-3 min-w-48 rounded-box border border-base-300 bg-base-200 p-2 shadow-lg;
+    @apply z-10 mt-5! w-64! rounded-3xl! border border-base-300 bg-base-200 p-3! text-base!;
+  }
+
+  .nav-menu a {
+    @apply px-4! py-3!;
   }
 
   .nav-menu a[aria-current] {
-    @apply bg-transparent! text-primary!;
+    @apply bg-transparent! text-accent!;
   }
 
-  /* Cards that wrap with the last row centred */
-  .card-row {
-    @apply flex flex-wrap justify-center gap-8;
+  .mobile-menu {
+    @apply m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto bg-base-100 p-5 text-base-content;
   }
 
-  .card-row > .card {
-    @apply w-full md:w-[calc(50%-1rem)] lg:w-[calc((100%-4rem)/3)];
-  }
-
-  .card-body {
-    @apply text-base;
-  }
-
-  .card-body > p {
-    @apply text-base-content/80;
-  }
-
-  /* Only cards that are links react to the pointer */
-  .card-link {
-    transition: border-color 150ms ease-out, translate 150ms ease-out;
-  }
-
-  .card-link:hover,
-  .card-link:focus-within {
-    @apply border-primary!;
-    translate: 0 -2px;
-  }
-
-  .event-slides {
-    @apply aspect-[3/2] overflow-hidden rounded-2xl bg-base-200;
-  }
-
-  .event-slide {
-    @apply hidden h-full;
-  }
-
-  .event-slide.active {
-    @apply block;
-  }
-
-  .event-slide img {
-    @apply h-full w-full object-contain;
+  .mobile-menu a[aria-current] {
+    @apply text-accent;
   }
 
   /* Own class for icons: Google's .material-symbols-* rules sit outside the
@@ -154,4 +300,100 @@
   .icon-linkedin {
     --logo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.128 2.062 2.062 0 0 1 0 4.128zm1.782 13.019H3.555V9h3.564v11.452z'/%3E%3C/svg%3E");
   }
+}
+
+/* Logo and toggle icon that match the active theme */
+.on-light,
+[data-theme="ieee-light"] .on-dark {
+  display: none !important;
+}
+
+[data-theme="ieee-light"] .on-light {
+  display: inline-block !important;
+}
+
+/* Sections ease in as they are scrolled to, where the browser supports it */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+
+  .hero-title > span {
+    animation: rise 1.2s var(--ease-out-expo) both;
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 3rem;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 40%;
+  }
+}
+
+/* Homepage preloader. Finishes in 2.8s; keep the total under 3s. */
+#preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #070d11;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    animation: preloader-out 0.5s ease-out 2.3s forwards;
+}
+
+/* CSS only, so the page is never stuck behind the preloader */
+@keyframes preloader-out {
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #preloader {
+        display: none;
+    }
+}
+
+#logo {
+    width: 250px;
+    transform-origin: center;
+    animation: pulse 1.15s 2;
+}
+
+/* Keyframes for scaling pulse animation */
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+[data-theme="ieee-light"] #preloader {
+    background-color: #f3f5f5;
+}
+
+/* Turns the light logo dark and keeps the gold */
+[data-theme="ieee-light"] #logo {
+    filter: invert(1) hue-rotate(180deg);
 }

@@ -1,6 +1,50 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss" source(none);
+@source "./*.html";
+@source "./*.js";
+@source "./{about,events,workshops,execom,joinus,societies}/**/*.html";
+
+@plugin "daisyui" {
+  themes: false;
+}
+
+@plugin "daisyui/theme" {
+  name: "ieee";
+  default: true;
+  color-scheme: dark;
+  --color-base-100: #1a2e37;
+  --color-base-200: #0f1c22;
+  --color-base-300: #0b151a;
+  --color-base-content: #cdd3d5;
+  --color-primary: #d2a85c;
+  --color-primary-content: #100a03;
+  --color-secondary: #2f9c95;
+  --color-secondary-content: #010908;
+  --color-accent: #40c9a2;
+  --color-accent-content: #010f0a;
+  --color-neutral: #243b45;
+  --color-neutral-content: #e8edef;
+  --color-info: #3b82f6;
+  --color-info-content: #010615;
+  --color-success: #22c55e;
+  --color-success-content: #000e03;
+  --color-warning: #f59e0b;
+  --color-warning-content: #150900;
+  --color-error: #ef4444;
+  --color-error-content: #140202;
+  --radius-selector: 0.5rem;
+  --radius-field: 0.5rem;
+  --radius-box: 1rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@theme {
+  --font-o: "Oxanium", sans-serif;
+  --font-f: "Orbitron", sans-serif;
+}
 
 @layer base {
   /* daisyUI paints the root in base-100, which showed as a strip under short pages */
@@ -12,7 +56,7 @@
 @layer components {
   .page-hero {
     @apply relative flex min-h-[320px] text-balance items-center justify-center overflow-hidden px-4 py-16 text-center;
-    background: linear-gradient(theme("colors.base-100"), #000);
+    background: linear-gradient(var(--color-base-100), #000);
   }
 
   .page-hero-home {
@@ -47,5 +91,24 @@
 
   .event-slide img {
     @apply h-full w-full object-contain;
+  }
+
+  /* Own class for icons: Google's .material-symbols-* rules sit outside the
+     cascade layers, so they would override sizes such as text-4xl */
+  .icon {
+    font-family: "Material Symbols Outlined";
+    font-size: 1.5rem;
+    font-weight: normal;
+    line-height: 1;
+    display: inline-block;
+    white-space: nowrap;
+    text-transform: none;
+    letter-spacing: normal;
+    font-feature-settings: "liga";
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .icon-rounded {
+    font-family: "Material Symbols Rounded";
   }
 }

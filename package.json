@@ -6,7 +6,8 @@
     "daisyui": "^4.12.13"
   },
   "scripts": {
-  "build": "tailwindcss -i ./styles.css -o ./output.css --watch"
+  "build": "tailwindcss -i ./styles.css -o ./output.css --minify",
+  "dev": "tailwindcss -i ./styles.css -o ./output.css --watch"
 }
 
 }

@@ -1,5 +1,5 @@
 module.exports = {
-  content: ["./*.html", "./*.js", "./*/*.html"],
+  content: ["./*.html", "./*.js", "./*/*.html", "./societies/*/*.html", "!./node_modules/**"],
   theme: {
     extend: {
       fontFamily: {

@@ -7,20 +7,22 @@
   themes: false;
 }
 
+/* Colour roles: base-100 page, base-200 cards and menus, base-300 borders,
+   base-content text (use /70 for muted), primary gold for actions and icons */
 @plugin "daisyui/theme" {
   name: "ieee";
   default: true;
   color-scheme: dark;
-  --color-base-100: #1a2e37;
-  --color-base-200: #0f1c22;
-  --color-base-300: #0b151a;
-  --color-base-content: #cdd3d5;
+  --color-base-100: #070d11;
+  --color-base-200: #1a2e37;
+  --color-base-300: #2b444f;
+  --color-base-content: #e3e8ea;
   --color-primary: #d2a85c;
   --color-primary-content: #100a03;
-  --color-secondary: #2f9c95;
-  --color-secondary-content: #010908;
-  --color-accent: #40c9a2;
-  --color-accent-content: #010f0a;
+  --color-secondary: #9fb3ba;
+  --color-secondary-content: #070d11;
+  --color-accent: #d2a85c;
+  --color-accent-content: #100a03;
   --color-neutral: #243b45;
   --color-neutral-content: #e8edef;
   --color-info: #3b82f6;
@@ -42,26 +44,20 @@
 }
 
 @theme {
-  --font-o: "Oxanium", sans-serif;
-  --font-f: "Orbitron", sans-serif;
-}
-
-@layer base {
-  /* daisyUI paints the root in base-100, which showed as a strip under short pages */
-  :root {
-    background-color: #000;
-  }
+  --font-sans: "Oxanium", sans-serif;
+  /* Main page title only */
+  --font-display: "Orbitron", sans-serif;
 }
 
 @layer components {
   .page-hero {
     @apply relative flex min-h-[320px] text-balance items-center justify-center overflow-hidden px-4 py-16 text-center;
-    background: linear-gradient(var(--color-base-100), #000);
+    background: linear-gradient(var(--color-base-200), var(--color-base-100));
   }
 
   .page-hero-home {
     @apply min-h-[60vh];
-    background: #000;
+    background: none;
   }
 
   .page-hero canvas {

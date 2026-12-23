@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&family=Oxanium:wght@200..800&display=swap" />
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Oxanium:wght@400..700&display=swap" />
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=airwave,badge,calendar_month,code,computer,connect_without_contact,diversity_3,domain,download,engineering,event,flight,group,groups,handshake,library_books,lightbulb,mail,person_search,radar,rocket_launch,school,shield,smart_toy,work&display=block" />
   <link rel="stylesheet" href="/style.css" />
@@ -28,8 +28,8 @@
 
 </head>
 
-<body class="flex min-h-screen flex-col bg-black font-o">
-  <header class="sticky top-0 z-50 border-b border-base-100 bg-black">
+<body class="flex min-h-screen flex-col bg-base-100">
+  <header class="sticky top-0 z-50 border-b border-base-300 bg-base-100">
     <nav class="navbar container mx-auto px-4" aria-label="Main">
       <div class="navbar-start w-auto grow lg:w-1/2">
         <a href="/">
@@ -70,7 +70,7 @@
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
             </svg>
           </div>
-          <ul tabindex="0" class="menu dropdown-content z-10 mt-3 w-64 rounded-box bg-base-100 p-2 shadow-xl">
+          <ul tabindex="0" class="menu dropdown-content z-10 mt-3 w-64 rounded-box bg-base-200 p-2 shadow-xl">
             <li><a href="/about/" class="text-primary" aria-current="page">About</a></li>
             <li>
               <span class="menu-title">Activities</span>
@@ -98,7 +98,7 @@
 
   <div id="space-animation" class="page-hero">
     <div class="relative max-w-3xl">
-      <h1 class="font-f text-3xl font-bold text-white md:text-5xl">IEEE Student Branch of RV University</h1>
+      <h1 class="font-display text-3xl font-bold text-white md:text-5xl">IEEE Student Branch of RV University</h1>
       <p class="mt-4 text-lg text-base-content">Innovating with technology & collaboration</p>
     </div>
   </div>
@@ -107,7 +107,7 @@
     <div class="container mx-auto px-4 py-12">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
             <!-- Workshop Card -->
-            <div class="card bg-base-100 shadow-xl hover:shadow-primary transition-all duration-300">
+            <div class="card bg-base-200 shadow-xl hover:shadow-primary transition-all duration-300">
                 <div class="card-body items-center text-center">
                     <span class="icon text-4xl text-primary">engineering</span>
                     <h2 class="card-title">Workshops</h2>
@@ -116,7 +116,7 @@
             </div>
 
             <!-- Projects Card -->
-            <div class="card bg-base-100 shadow-xl hover:shadow-primary transition-all duration-300">
+            <div class="card bg-base-200 shadow-xl hover:shadow-primary transition-all duration-300">
                 <div class="card-body items-center text-center">
                     <span class="icon text-4xl text-primary">rocket_launch</span>
                     <h2 class="card-title">Projects</h2>
@@ -125,7 +125,7 @@
             </div>
 
             <!-- Seminars Card -->
-            <div class="card bg-base-100 shadow-xl hover:shadow-primary transition-all duration-300">
+            <div class="card bg-base-200 shadow-xl hover:shadow-primary transition-all duration-300">
                 <div class="card-body items-center text-center">
                     <span class="icon text-4xl text-primary">school</span>
                     <h2 class="card-title">Seminars</h2>
@@ -135,7 +135,7 @@
         </div>
 
         <!-- Stats Section -->
-        <div class="stats stats-vertical md:stats-horizontal shadow-sm bg-base-100 w-full">
+        <div class="stats stats-vertical md:stats-horizontal shadow-sm bg-base-200 w-full">
             <div class="stat place-items-center">
                 <div class="stat-title">Active Members</div>
                 <div class="stat-value text-primary">30+</div>
@@ -225,19 +225,19 @@
     <!-- Branch Codes Section -->
     <div class="container mx-auto px-4 pt-8">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-            <div class="card bg-base-100 shadow-xl hover:shadow-primary transition-all duration-300">
+            <div class="card bg-base-200 shadow-xl hover:shadow-primary transition-all duration-300">
                 <div class="card-body items-center text-center">
                     <span class="icon text-4xl text-primary">domain</span>
                     <div class="stat-title text-lg">Student Branch Code</div>
-                    <div class="stat-value text-primary font-mono">STB60220565</div>
+                    <div class="stat-value text-primary tabular-nums">STB60220565</div>
                 </div>
             </div>
 
-            <div class="card bg-base-100 shadow-xl hover:shadow-primary transition-all duration-300">
+            <div class="card bg-base-200 shadow-xl hover:shadow-primary transition-all duration-300">
                 <div class="card-body items-center text-center">
                     <span class="icon text-4xl text-primary">school</span>
                     <div class="stat-title text-lg">School Code</div>
-                    <div class="stat-value text-primary font-mono">60222519</div>
+                    <div class="stat-value text-primary tabular-nums">60222519</div>
                 </div>
             </div>
         </div>
@@ -245,7 +245,7 @@
 
     <!-- PDF Section -->
     <div class="container mx-auto px-4 py-8">
-        <div class="card bg-base-100 shadow-xl">
+        <div class="card bg-base-200 shadow-xl">
             <div class="card-body">
                 <h2 class="card-title text-center justify-center mb-4 text-3xl font-bold">
                     IEEE RVU Resources
@@ -261,7 +261,7 @@
     </div>
 
     <div class="container mx-auto px-4 py-8">
-        <div class="card bg-base-100 shadow-xl">
+        <div class="card bg-base-200 shadow-xl">
             <div class="card-body">
                 <div class="text-center mt-4">
                     <h2 class="text-3xl font-bold mb-4">Empowering Future Engineers</h2>
@@ -277,7 +277,7 @@
     <!-- Social Links -->
 
     <!-- Footer -->
-  <footer class="footer footer-center mt-auto border-t border-base-100 bg-black px-4 py-10 text-base-content">
+  <footer class="footer footer-center mt-auto border-t border-base-300 bg-base-100 px-4 py-10 text-base-content">
     <img src="/logo-light.svg" class="h-14 w-auto" width="307" height="56" alt="RV University IEEE Student Branch" />
     <div class="flex justify-center gap-4">
       <a class="btn btn-circle btn-outline btn-primary" href="mailto:ieee@rvu.edu.in" aria-label="Email us">

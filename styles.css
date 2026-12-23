@@ -393,7 +393,7 @@
     background-color: #f3f5f5;
 }
 
-/* Turns the light logo dark and keeps the gold */
+/* The same logo in its original teal and gold */
 [data-theme="ieee-light"] #logo {
-    filter: invert(1) hue-rotate(180deg);
+    content: url("/preloader-2.svg");
 }

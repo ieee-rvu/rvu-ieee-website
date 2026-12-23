@@ -1,13 +1,11 @@
 {
   "devDependencies": {
-    "tailwindcss": "^3.4.14"
-  },
-  "dependencies": {
-    "daisyui": "^4.12.13"
+    "@tailwindcss/cli": "^4.3.5",
+    "daisyui": "^5.8.3",
+    "tailwindcss": "^4.3.5"
   },
   "scripts": {
-  "build": "tailwindcss -i ./styles.css -o ./output.css --watch"
+    "build": "tailwindcss -i ./styles.css -o ./output.css --minify",
+    "dev": "tailwindcss -i ./styles.css -o ./output.css --watch"
+  }
 }
-
-}
-

@@ -1,0 +1,27 @@
+name: Check site
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  css:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Fail if output.css was not rebuilt
+        run: git diff --exit-code --stat -- output.css || { echo "::error::Run 'npm run build' and commit output.css"; exit 1; }
+      - name: Fail on images over 500 KB
+        run: |
+          big=$(git ls-files -z -- '*.png' '*.jpg' '*.jpeg' '*.webp' '*.gif' | xargs -0 -I{} find {} -size +500k)
+          if [ -n "$big" ]; then echo "::error::Compress these to WebP first: $big"; exit 1; fi

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    // Set the theme before anything is drawn: saved choice first, then the system setting
+    document.documentElement.dataset.theme = localStorage.getItem("theme")
+      || (matchMedia("(prefers-color-scheme: light)").matches ? "ieee-light" : "ieee");
+  </script>
+    <title>About | IEEE-RVU Student Branch</title>
+  <meta name="description" content="About the IEEE Student Branch at RV University: who we are, what we do and the community behind it." />
+  <link rel="canonical" href="https://ieee-rvu.org.in/about/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="IEEE RVU Student Branch" />
+  <meta property="og:title" content="About | IEEE-RVU Student Branch" />
+  <meta property="og:description" content="About the IEEE Student Branch at RV University: who we are, what we do and the community behind it." />
+  <meta property="og:url" content="https://ieee-rvu.org.in/about/" />
+  <meta property="og:image" content="https://ieee-rvu.org.in/favicon_io/android-chrome-512x512.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon_io/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon_io/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon_io/favicon-16x16.png" />
+    <link rel="manifest" href="/favicon_io/site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Oxanium:wght@400..700&display=swap" />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=airwave,arrow_forward,badge,close,code,computer,connect_without_contact,dark_mode,diversity_3,download,engineering,event,expand_more,flight,group,group_add,groups,handshake,library_books,light_mode,lightbulb,mail,menu,open_in_new,person_search,public,radar,rocket_launch,school,shield,smart_toy,trending_up,work&display=block" />
+  <link rel="stylesheet" href="/output.css" />
+
+</head>
+
+<body class="flex min-h-screen flex-col bg-base-100 pt-5 text-base-content md:pt-9">
+  <header class="sticky top-5 z-50 mx-auto w-full max-w-[84rem] px-5 md:px-10">
+    <nav class="flex items-center justify-between gap-2 rounded-full border border-base-300 bg-base-100 py-2.5 pr-2.5 pl-5 md:pl-6" aria-label="Main">
+      <a href="/" class="shrink-0"><img src="/logo-light.svg" class="on-dark h-7 w-auto md:h-10" width="219" height="40" alt="RV University IEEE Student Branch, home" /><img src="/logo-2.svg" class="on-light h-7 w-auto md:h-10" width="219" height="40" alt="RV University IEEE Student Branch, home" /></a>
+      <div class="hidden items-center lg:flex">
+        <a class="nav-link" href="/about/" aria-current="page">About</a>
+        <div class="dropdown dropdown-center">
+          <button type="button" class="nav-link">Activities <span aria-hidden="true" class="icon text-xl">expand_more</span></button>
+          <ul tabindex="-1" class="nav-menu menu dropdown-content">
+            <li><a href="/events/">Events</a></li>
+            <li><a href="/workshops/">Workshops</a></li>
+          </ul>
+        </div>
+        <div class="dropdown dropdown-center">
+          <button type="button" class="nav-link">Societies <span aria-hidden="true" class="icon text-xl">expand_more</span></button>
+          <ul tabindex="-1" class="nav-menu menu dropdown-content">
+            <li><a href="/societies/">All societies</a></li>
+            <li><a href="/societies/cs/">Computer Society</a></li>
+            <li><a href="/societies/wie/">Women In Engineering</a></li>
+            <li><a href="/societies/aess/">AESS</a></li>
+          </ul>
+        </div>
+        <a class="nav-link" href="/execom/">EXECOM</a>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" class="btn-round" data-theme-toggle aria-label="Switch between light and dark theme"><span aria-hidden="true" class="icon on-dark">light_mode</span><span aria-hidden="true" class="icon on-light">dark_mode</span></button>
+        <a class="btn btn-primary hidden h-12 px-7 text-base sm:inline-flex" href="/joinus/">Join us</a>
+        <button type="button" class="btn-round lg:hidden" popovertarget="mobile-menu" aria-label="Open menu"><span aria-hidden="true" class="icon">menu</span></button>
+      </div>
+    </nav>
+  </header>
+
+  <div id="mobile-menu" popover class="mobile-menu">
+    <div class="flex items-center justify-between pl-3">
+      <img src="/logo-light.svg" class="on-dark h-7 w-auto" width="219" height="40" alt="" /><img src="/logo-2.svg" class="on-light h-7 w-auto" width="219" height="40" alt="" />
+      <button type="button" class="btn-round" popovertarget="mobile-menu" popovertargetaction="hide" aria-label="Close menu"><span aria-hidden="true" class="icon">close</span></button>
+    </div>
+    <nav class="mt-10 grid gap-8 px-3 pb-10" aria-label="Mobile">
+      <a class="text-4xl font-semibold" href="/about/" aria-current="page">About</a>
+      <div>
+        <p class="text-base-content/60">Activities</p>
+        <div class="mt-3 grid gap-3 text-2xl font-medium">
+          <a href="/events/">Events</a>
+          <a href="/workshops/">Workshops</a>
+        </div>
+      </div>
+      <div>
+        <p class="text-base-content/60">Societies</p>
+        <div class="mt-3 grid gap-3 text-2xl font-medium">
+          <a href="/societies/">All societies</a>
+          <a href="/societies/cs/">Computer Society</a>
+          <a href="/societies/wie/">Women In Engineering</a>
+          <a href="/societies/aess/">AESS</a>
+        </div>
+      </div>
+      <a class="text-4xl font-semibold" href="/execom/">EXECOM</a>
+      <div><a class="btn btn-primary btn-arrow" href="/joinus/">Join us <span aria-hidden="true" class="icon">arrow_forward</span></a></div>
+    </nav>
+  </div>
+
+  <main>
+  <section id="space-animation" class="panel mx-3 -mt-[4.875rem] md:mx-5 md:-mt-[5.375rem]">
+    <div class="wrap relative flex min-h-[26rem] flex-col justify-end gap-8 pt-40 pb-12 md:min-h-[34rem] md:pb-20 lg:flex-row lg:items-end lg:justify-between">
+      <div class="mr-auto max-w-4xl self-end">
+        <h1 class="hero-title"><span class="block">IEEE Student Branch of RV University</span></h1>
+        <p class="lead mt-6 max-w-2xl">Innovating with technology & collaboration</p>
+      </div>
+    </div>
+  </section>
+  <section class="wrap section">
+    <h2 class="title reveal mb-10 max-w-4xl md:mb-16">What We Do</h2>
+    <div>
+      <div class="row reveal">
+        <span aria-hidden="true" class="icon text-4xl text-accent">engineering</span>
+        <h3>Workshops</h3>
+        <p class="lead">Hands-on technical workshops to enhance your skills</p>
+      </div>
+      <div class="row reveal">
+        <span aria-hidden="true" class="icon text-4xl text-accent">rocket_launch</span>
+        <h3>Projects</h3>
+        <p class="lead">Work on innovative projects with industry experts</p>
+      </div>
+      <div class="row reveal">
+        <span aria-hidden="true" class="icon text-4xl text-accent">school</span>
+        <h3>Seminars</h3>
+        <p class="lead">Learn from industry leaders and academic experts</p>
+      </div>
+    </div>
+  </section>
+  <section class="wrap section">
+    <div class="grid gap-14 lg:grid-cols-12 lg:gap-20">
+      <figure class="reveal lg:col-span-7">
+        <div class="photo"><img loading="lazy" src="/about/images/family.webp" width="590" height="533" alt="Members of the IEEE student branch together in a meeting room" /></div>
+        <figcaption class="mt-5 px-2 text-lg text-base-content/70">IEEE SB Family</figcaption>
+      </figure>
+      <dl class="reveal self-center lg:col-span-5">
+          <div class="flex items-baseline justify-between gap-6 border-t border-base-300 py-6 last:border-b md:py-8">
+            <dt class="text-lg text-base-content/75 md:text-xl">Active members</dt>
+            <dd class="font-display text-4xl font-semibold text-accent md:text-5xl">30+</dd>
+          </div>
+          <div class="flex items-baseline justify-between gap-6 border-t border-base-300 py-6 last:border-b md:py-8">
+            <dt class="text-lg text-base-content/75 md:text-xl">People impacted</dt>
+            <dd class="font-display text-4xl font-semibold text-accent md:text-5xl">2000+</dd>
+          </div>
+          <div class="flex items-baseline justify-between gap-6 border-t border-base-300 py-6 last:border-b md:py-8">
+            <dt class="text-lg text-base-content/75 md:text-xl">Events participated</dt>
+            <dd class="font-display text-4xl font-semibold text-accent md:text-5xl">25+</dd>
+          </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="grid gap-5 md:grid-cols-2 md:gap-8">
+      <div class="tile reveal">
+        <p class="text-lg text-base-content/75">Student Branch Code</p>
+        <p class="mt-10 text-4xl font-semibold text-accent tabular-nums lg:text-6xl">STB60220565</p>
+      </div>
+      <div class="tile reveal">
+        <p class="text-lg text-base-content/75">School Code</p>
+        <p class="mt-10 text-4xl font-semibold text-accent tabular-nums lg:text-6xl">60222519</p>
+      </div>
+      <div class="tile reveal flex flex-col items-start gap-8 md:col-span-2 md:flex-row md:items-center md:justify-between">
+        <div>
+          <h2 class="text-3xl font-semibold md:text-4xl">IEEE RVU Resources</h2>
+          <p class="lead mt-2">Our IEEE Student Branch welcome letter</p>
+        </div>
+        <a class="btn btn-line btn-arrow" href="/about/RV University.pdf" target="_blank" rel="noopener">Download PDF <span aria-hidden="true" class="icon">download</span></a>
+      </div>
+    </div>
+  </section>
+  <section class="wrap section">
+    <div class="reveal flex flex-col gap-10 rounded-[2rem] bg-primary p-8 text-primary-content md:rounded-[3rem] md:p-16 lg:flex-row lg:items-end lg:justify-between">
+      <div class="max-w-3xl">
+        <h2 class="title">Empowering Future Engineers</h2>
+        <p class="mt-6 text-lg md:text-xl">Join our community of tech enthusiasts and innovators</p>
+      </div>
+      <a class="btn btn-navy btn-arrow shrink-0 self-start lg:self-auto" href="/joinus/">Become a member <span aria-hidden="true" class="icon">arrow_forward</span></a>
+    </div>
+  </section>
+  </main>
+
+  <footer data-theme="ieee" class="panel mx-3 mt-auto mb-3 md:mx-5 md:mb-5">
+    <div class="wrap py-14 md:py-24">
+      <div class="grid grid-cols-2 gap-12 lg:grid-cols-[2fr_1fr_1fr]">
+        <div class="col-span-2 lg:col-span-1">
+          <img src="/logo-light.svg" class="h-14 w-auto" width="307" height="56" loading="lazy" alt="RV University IEEE Student Branch" />
+          <p class="mt-6 max-w-sm text-lg text-base-content/75">Advancing engineering, science and technology at RV University.</p>
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a class="btn-round" href="https://www.instagram.com/ieee.rvu" aria-label="Instagram"><span class="icon-instagram size-5"></span></a>
+            <a class="btn-round" href="https://www.linkedin.com/company/ieee-rvu/" aria-label="LinkedIn"><span class="icon-linkedin size-5"></span></a>
+            <a class="btn-round" href="mailto:ieee@rvu.edu.in" aria-label="Email"><span aria-hidden="true" class="icon text-xl">mail</span></a>
+            <a class="text-lg hover:text-accent" href="mailto:ieee@rvu.edu.in">ieee@rvu.edu.in</a>
+          </div>
+        </div>
+        <nav aria-label="Explore" class="grid content-start gap-3">
+          <h2 class="mb-2 text-base-content/60">Explore</h2>
+          <a class="w-fit text-lg hover:text-accent" href="/about/">About</a>
+          <a class="w-fit text-lg hover:text-accent" href="/events/">Events</a>
+          <a class="w-fit text-lg hover:text-accent" href="/workshops/">Workshops</a>
+          <a class="w-fit text-lg hover:text-accent" href="/execom/">EXECOM</a>
+          <a class="w-fit text-lg hover:text-accent" href="/joinus/">Join us</a>
+        </nav>
+        <nav aria-label="Societies" class="grid content-start gap-3">
+          <h2 class="mb-2 text-base-content/60">Societies</h2>
+          <a class="w-fit text-lg hover:text-accent" href="/societies/">All societies</a>
+          <a class="w-fit text-lg hover:text-accent" href="/societies/cs/">Computer Society</a>
+          <a class="w-fit text-lg hover:text-accent" href="/societies/wie/">Women In Engineering</a>
+          <a class="w-fit text-lg hover:text-accent" href="/societies/aess/">AESS</a>
+        </nav>
+      </div>
+      <p class="mt-14 border-t border-base-300 pt-8 text-base-content/60">Copyright © 2026 - All rights reserved</p>
+    </div>
+  </footer>
+  <script src="/site.js"></script>
+  <script src="/space-animation.js"></script>
+</body>
+
+</html>

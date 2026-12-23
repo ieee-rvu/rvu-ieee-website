@@ -194,6 +194,7 @@ function displayCommittee(committeeData) {
 
         const image = document.createElement("img");
         image.className = "member-image";
+        image.loading = "lazy";
         image.src = member.image;
         image.alt = member.name;
         memberCard.appendChild(image);

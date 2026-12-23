@@ -29,47 +29,39 @@
 </head>
 
 <body class="flex min-h-screen flex-col bg-base-100">
-  <header class="sticky top-0 z-50 border-b border-base-300 bg-base-100">
+  <header class="sticky top-0 z-50 border-b border-base-300 bg-base-100/80 backdrop-blur-md">
     <nav class="navbar container mx-auto px-4" aria-label="Main">
       <div class="navbar-start w-auto grow lg:w-1/2">
         <a href="/">
-          <img src="/logo-light.svg" class="h-10 w-auto" width="219" height="40" alt="RV University IEEE Student Branch, home" />
+          <img src="/logo-light.svg" class="h-9 w-auto" width="197" height="36" alt="RV University IEEE Student Branch, home" />
         </a>
       </div>
-      <div class="navbar-center hidden lg:flex">
-        <ul class="menu menu-horizontal px-1">
-            <li><a href="/about/" class="text-primary" aria-current="page">About</a></li>
-            <li>
-              <details name="nav">
-                <summary>Activities</summary>
-                <ul class="p-2 z-10 w-max">
-                  <li><a href="/events/">Events</a></li>
-                  <li><a href="/workshops/">Workshops</a></li>
-                </ul>
-              </details>
-            </li>
-            <li>
-              <details name="nav">
-                <summary>Societies</summary>
-                <ul class="p-2 z-10 w-max">
-                  <li><a href="/societies/">All societies</a></li>
-                  <li><a href="/societies/cs/">Computer Society</a></li>
-                  <li><a href="/societies/wie/">Women In Engineering</a></li>
-                  <li><a href="/societies/aess/">AESS</a></li>
-                </ul>
-              </details>
-            </li>
-            <li><a href="/execom/">EXECOM</a></li>
-        </ul>
+      <div class="navbar-center hidden gap-1 lg:flex">
+        <a class="nav-link" href="/about/" aria-current="page">About</a>
+        <div class="dropdown dropdown-center">
+          <button type="button" class="nav-link">Activities <span aria-hidden="true" class="icon text-xl">expand_more</span></button>
+          <ul tabindex="-1" class="nav-menu menu dropdown-content">
+            <li><a href="/events/">Events</a></li>
+            <li><a href="/workshops/">Workshops</a></li>
+          </ul>
+        </div>
+        <div class="dropdown dropdown-center">
+          <button type="button" class="nav-link">Societies <span aria-hidden="true" class="icon text-xl">expand_more</span></button>
+          <ul tabindex="-1" class="nav-menu menu dropdown-content">
+            <li><a href="/societies/">All societies</a></li>
+            <li><a href="/societies/cs/">Computer Society</a></li>
+            <li><a href="/societies/wie/">Women In Engineering</a></li>
+            <li><a href="/societies/aess/">AESS</a></li>
+          </ul>
+        </div>
+        <a class="nav-link" href="/execom/">EXECOM</a>
       </div>
       <div class="navbar-end w-auto gap-2 lg:w-1/2">
         <a class="btn btn-primary btn-sm hidden sm:inline-flex" href="/joinus/">Join us</a>
         <div class="dropdown dropdown-end lg:hidden">
-          <div tabindex="0" role="button" class="btn btn-ghost btn-square" aria-label="Open menu">
-            <span class="icon">menu</span>
-          </div>
-          <ul tabindex="0" class="menu dropdown-content z-10 mt-3 w-64 rounded-box bg-base-200 p-2">
-            <li><a href="/about/" class="text-primary" aria-current="page">About</a></li>
+          <button type="button" class="btn btn-ghost btn-square" aria-label="Open menu"><span aria-hidden="true" class="icon">menu</span></button>
+          <ul tabindex="-1" class="nav-menu menu dropdown-content w-64">
+            <li><a href="/about/" aria-current="page">About</a></li>
             <li>
               <span class="menu-title">Activities</span>
               <ul>
@@ -107,7 +99,7 @@
             <!-- Workshop Card -->
             <div class="card card-border border-base-300 bg-base-200">
                 <div class="card-body">
-                    <span class="icon text-4xl text-primary">engineering</span>
+                    <span aria-hidden="true" class="icon text-4xl text-primary">engineering</span>
                     <h2 class="card-title">Workshops</h2>
                     <p>Hands-on technical workshops to enhance your skills</p>
                 </div>
@@ -116,7 +108,7 @@
             <!-- Projects Card -->
             <div class="card card-border border-base-300 bg-base-200">
                 <div class="card-body">
-                    <span class="icon text-4xl text-primary">rocket_launch</span>
+                    <span aria-hidden="true" class="icon text-4xl text-primary">rocket_launch</span>
                     <h2 class="card-title">Projects</h2>
                     <p>Work on innovative projects with industry experts</p>
                 </div>
@@ -125,7 +117,7 @@
             <!-- Seminars Card -->
             <div class="card card-border border-base-300 bg-base-200">
                 <div class="card-body">
-                    <span class="icon text-4xl text-primary">school</span>
+                    <span aria-hidden="true" class="icon text-4xl text-primary">school</span>
                     <h2 class="card-title">Seminars</h2>
                     <p>Learn from industry leaders and academic experts</p>
                 </div>
@@ -225,7 +217,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
             <div class="card card-border border-base-300 bg-base-200">
                 <div class="card-body">
-                    <span class="icon text-4xl text-primary">domain</span>
+                    <span aria-hidden="true" class="icon text-4xl text-primary">domain</span>
                     <div class="stat-title text-lg">Student Branch Code</div>
                     <div class="stat-value text-primary tabular-nums">STB60220565</div>
                 </div>
@@ -233,7 +225,7 @@
 
             <div class="card card-border border-base-300 bg-base-200">
                 <div class="card-body">
-                    <span class="icon text-4xl text-primary">school</span>
+                    <span aria-hidden="true" class="icon text-4xl text-primary">school</span>
                     <div class="stat-title text-lg">School Code</div>
                     <div class="stat-value text-primary tabular-nums">60222519</div>
                 </div>
@@ -247,10 +239,10 @@
             <div class="card card-border border-base-300 bg-base-200">
                 <div class="card-body">
                     <h2 class="card-title text-2xl">IEEE RVU Resources</h2>
-                    <p>About RV University, as a PDF</p>
+                    <p>Our IEEE Student Branch welcome letter</p>
                     <div class="card-actions mt-4">
                         <a href="/about/RV University.pdf" target="_blank" class="btn btn-outline btn-primary">
-                            <span class="icon">download</span>
+                            <span aria-hidden="true" class="icon">download</span>
                             Download PDF
                         </a>
                     </div>
@@ -269,23 +261,36 @@
         </div>
     </div>
 
-    <!-- Social Links -->
-
     <!-- Footer -->
-  <footer class="footer footer-center mt-auto border-t border-base-300 bg-base-100 px-4 py-10 text-base-content">
-    <img src="/logo-light.svg" class="h-14 w-auto" width="307" height="56" alt="RV University IEEE Student Branch" />
-    <div class="flex justify-center gap-4">
-      <a class="btn btn-circle btn-outline btn-primary" href="mailto:ieee@rvu.edu.in" aria-label="Email us">
-        <span class="icon">mail</span>
-      </a>
-      <a class="btn btn-circle btn-outline btn-primary" href="https://www.instagram.com/ieee.rvu" aria-label="Instagram">
-        <span class="icon-instagram size-5"></span>
-      </a>
-      <a class="btn btn-circle btn-outline btn-primary" href="https://www.linkedin.com/company/ieee-rvu/" aria-label="LinkedIn">
-        <span class="icon-linkedin size-5"></span>
-      </a>
+  <footer class="mt-auto border-t border-base-300">
+    <div class="footer grid-cols-2 sm:grid-cols-none sm:footer-horizontal container mx-auto px-4 py-12">
+      <aside class="col-span-2 sm:col-span-1">
+        <img src="/logo-light.svg" class="h-12 w-auto" width="263" height="48" loading="lazy" alt="RV University IEEE Student Branch" />
+        <p class="max-w-xs text-base-content/70">Advancing engineering, science and technology at RV University.</p>
+      </aside>
+      <nav aria-label="Explore">
+        <h2 class="footer-title">Explore</h2>
+        <a class="link link-hover" href="/about/">About</a>
+        <a class="link link-hover" href="/events/">Events</a>
+        <a class="link link-hover" href="/workshops/">Workshops</a>
+        <a class="link link-hover" href="/execom/">EXECOM</a>
+        <a class="link link-hover" href="/joinus/">Join us</a>
+      </nav>
+      <nav aria-label="Societies">
+        <h2 class="footer-title">Societies</h2>
+        <a class="link link-hover" href="/societies/">All societies</a>
+        <a class="link link-hover" href="/societies/cs/">Computer Society</a>
+        <a class="link link-hover" href="/societies/wie/">Women In Engineering</a>
+        <a class="link link-hover" href="/societies/aess/">AESS</a>
+      </nav>
+      <nav aria-label="Contact" class="col-span-2 sm:col-span-1">
+        <h2 class="footer-title">Contact</h2>
+        <a class="link link-hover inline-flex items-center gap-2" href="mailto:ieee@rvu.edu.in"><span aria-hidden="true" class="icon text-xl">mail</span> ieee@rvu.edu.in</a>
+        <a class="link link-hover inline-flex items-center gap-2" href="https://www.instagram.com/ieee.rvu"><span aria-hidden="true" class="icon-instagram size-5"></span> Instagram</a>
+        <a class="link link-hover inline-flex items-center gap-2" href="https://www.linkedin.com/company/ieee-rvu/"><span aria-hidden="true" class="icon-linkedin size-5"></span> LinkedIn</a>
+      </nav>
     </div>
-    <p>Copyright © 2026 - All rights reserved</p>
+    <p class="border-t border-base-300 px-4 py-6 text-center text-sm text-base-content/70">Copyright © 2026 - All rights reserved</p>
   </footer>
   <script src="/space-animation.js"></script>
 </body>

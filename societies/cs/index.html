@@ -28,46 +28,38 @@
 </head>
 
 <body class="flex min-h-screen flex-col bg-base-100">
-  <header class="sticky top-0 z-50 border-b border-base-300 bg-base-100">
+  <header class="sticky top-0 z-50 border-b border-base-300 bg-base-100/80 backdrop-blur-md">
     <nav class="navbar container mx-auto px-4" aria-label="Main">
       <div class="navbar-start w-auto grow lg:w-1/2">
         <a href="/">
-          <img src="/logo-light.svg" class="h-10 w-auto" width="219" height="40" alt="RV University IEEE Student Branch, home" />
+          <img src="/logo-light.svg" class="h-9 w-auto" width="197" height="36" alt="RV University IEEE Student Branch, home" />
         </a>
       </div>
-      <div class="navbar-center hidden lg:flex">
-        <ul class="menu menu-horizontal px-1">
-            <li><a href="/about/">About</a></li>
-            <li>
-              <details name="nav">
-                <summary>Activities</summary>
-                <ul class="p-2 z-10 w-max">
-                  <li><a href="/events/">Events</a></li>
-                  <li><a href="/workshops/">Workshops</a></li>
-                </ul>
-              </details>
-            </li>
-            <li>
-              <details name="nav">
-                <summary class="text-primary">Societies</summary>
-                <ul class="p-2 z-10 w-max">
-                  <li><a href="/societies/">All societies</a></li>
-                  <li><a href="/societies/cs/" class="text-primary" aria-current="page">Computer Society</a></li>
-                  <li><a href="/societies/wie/">Women In Engineering</a></li>
-                  <li><a href="/societies/aess/">AESS</a></li>
-                </ul>
-              </details>
-            </li>
-            <li><a href="/execom/">EXECOM</a></li>
-        </ul>
+      <div class="navbar-center hidden gap-1 lg:flex">
+        <a class="nav-link" href="/about/">About</a>
+        <div class="dropdown dropdown-center">
+          <button type="button" class="nav-link">Activities <span aria-hidden="true" class="icon text-xl">expand_more</span></button>
+          <ul tabindex="-1" class="nav-menu menu dropdown-content">
+            <li><a href="/events/">Events</a></li>
+            <li><a href="/workshops/">Workshops</a></li>
+          </ul>
+        </div>
+        <div class="dropdown dropdown-center">
+          <button type="button" class="nav-link text-primary">Societies <span aria-hidden="true" class="icon text-xl">expand_more</span></button>
+          <ul tabindex="-1" class="nav-menu menu dropdown-content">
+            <li><a href="/societies/">All societies</a></li>
+            <li><a href="/societies/cs/" aria-current="page">Computer Society</a></li>
+            <li><a href="/societies/wie/">Women In Engineering</a></li>
+            <li><a href="/societies/aess/">AESS</a></li>
+          </ul>
+        </div>
+        <a class="nav-link" href="/execom/">EXECOM</a>
       </div>
       <div class="navbar-end w-auto gap-2 lg:w-1/2">
         <a class="btn btn-primary btn-sm hidden sm:inline-flex" href="/joinus/">Join us</a>
         <div class="dropdown dropdown-end lg:hidden">
-          <div tabindex="0" role="button" class="btn btn-ghost btn-square" aria-label="Open menu">
-            <span class="icon">menu</span>
-          </div>
-          <ul tabindex="0" class="menu dropdown-content z-10 mt-3 w-64 rounded-box bg-base-200 p-2">
+          <button type="button" class="btn btn-ghost btn-square" aria-label="Open menu"><span aria-hidden="true" class="icon">menu</span></button>
+          <ul tabindex="-1" class="nav-menu menu dropdown-content w-64">
             <li><a href="/about/">About</a></li>
             <li>
               <span class="menu-title">Activities</span>
@@ -80,7 +72,7 @@
               <span class="menu-title">Societies</span>
               <ul>
                 <li><a href="/societies/">All societies</a></li>
-                <li><a href="/societies/cs/" class="text-primary" aria-current="page">Computer Society</a></li>
+                <li><a href="/societies/cs/" aria-current="page">Computer Society</a></li>
                 <li><a href="/societies/wie/">Women In Engineering</a></li>
                 <li><a href="/societies/aess/">AESS</a></li>
               </ul>
@@ -107,7 +99,7 @@
         <h2 class="text-3xl font-bold text-center mb-8 text-primary">About IEEE CS</h2>
         <div class="flex flex-col md:flex-row gap-6 items-center">
           <div class="md:w-1/3 flex justify-center">
-            <span class="icon text-8xl text-primary">computer</span>
+            <span aria-hidden="true" class="icon text-8xl text-primary">computer</span>
           </div>
           <div class="md:w-2/3">
             <p class="mb-4">The IEEE Computer Society is the premier source for information, inspiration, and
@@ -128,7 +120,7 @@
       <!-- AI & Machine Learning -->
       <div class="card card-border border-base-300 bg-base-200">
         <div class="card-body">
-          <span class="icon text-4xl text-primary">smart_toy</span>
+          <span aria-hidden="true" class="icon text-4xl text-primary">smart_toy</span>
           <h3 class="card-title">AI & Machine Learning</h3>
           <p>Explore cutting-edge applications of artificial intelligence and machine learning algorithms.</p>
         </div>
@@ -137,7 +129,7 @@
       <!-- Web & App Development -->
       <div class="card card-border border-base-300 bg-base-200">
         <div class="card-body">
-          <span class="icon text-4xl text-primary">code</span>
+          <span aria-hidden="true" class="icon text-4xl text-primary">code</span>
           <h3 class="card-title">Web & App Development</h3>
           <p>Learn modern frameworks and technologies for building responsive web and mobile applications.</p>
         </div>
@@ -146,7 +138,7 @@
       <!-- Cybersecurity -->
       <div class="card card-border border-base-300 bg-base-200">
         <div class="card-body">
-          <span class="icon text-4xl text-primary">shield</span>
+          <span aria-hidden="true" class="icon text-4xl text-primary">shield</span>
           <h3 class="card-title">Cybersecurity</h3>
           <p>Develop skills in network security, ethical hacking, and protecting digital infrastructure.</p>
         </div>
@@ -161,7 +153,7 @@
         <div class="card-body">
           <h3 class="card-title">Vikasya</h3>
           <div class="flex items-center gap-2 mb-2">
-            <span class="icon text-primary">calendar_month</span>
+            <span aria-hidden="true" class="icon text-primary">calendar_month</span>
             <span>April 27, 2025</span>
           </div>
           <p> Join VIKASYA, a national-level AI/ML hackathon where innovation meets impact. With a ₹20,000 prize pool up
@@ -180,7 +172,7 @@
         <div class="border-t border-base-300 pt-6">
           <div class="space-y-2">
             <h3 class="text-xl font-bold flex items-center gap-2">
-              <span class="icon text-primary">library_books</span>
+              <span aria-hidden="true" class="icon text-primary">library_books</span>
               Technical Library
             </h3>
             <p>Access IEEE Computer Society's extensive digital library containing journals, conference proceedings, and
@@ -191,7 +183,7 @@
         <div class="border-t border-base-300 pt-6">
           <div class="space-y-2">
             <h3 class="text-xl font-bold flex items-center gap-2">
-              <span class="icon text-primary">school</span>
+              <span aria-hidden="true" class="icon text-primary">school</span>
               Webinars & Courses
             </h3>
             <p>Free access to webinars, online courses, and certification programs for IEEE CS members.</p>
@@ -201,7 +193,7 @@
         <div class="border-t border-base-300 pt-6">
           <div class="space-y-2">
             <h3 class="text-xl font-bold flex items-center gap-2">
-              <span class="icon text-primary">connect_without_contact</span>
+              <span aria-hidden="true" class="icon text-primary">connect_without_contact</span>
               Networking Platform
             </h3>
             <p>Connect with computer professionals worldwide through IEEE's exclusive networking platforms.</p>
@@ -211,7 +203,7 @@
         <div class="border-t border-base-300 pt-6">
           <div class="space-y-2">
             <h3 class="text-xl font-bold flex items-center gap-2">
-              <span class="icon text-primary">work</span>
+              <span aria-hidden="true" class="icon text-primary">work</span>
               Career Resources
             </h3>
             <p>Access to job boards, resume reviews, and career guidance specific to computing professionals.</p>
@@ -290,20 +282,35 @@
     <!-- Footer -->
   </div>
 
-  <footer class="footer footer-center mt-auto border-t border-base-300 bg-base-100 px-4 py-10 text-base-content">
-    <img src="/logo-light.svg" class="h-14 w-auto" width="307" height="56" alt="RV University IEEE Student Branch" />
-    <div class="flex justify-center gap-4">
-      <a class="btn btn-circle btn-outline btn-primary" href="mailto:ieee@rvu.edu.in" aria-label="Email us">
-        <span class="icon">mail</span>
-      </a>
-      <a class="btn btn-circle btn-outline btn-primary" href="https://www.instagram.com/ieee.rvu" aria-label="Instagram">
-        <span class="icon-instagram size-5"></span>
-      </a>
-      <a class="btn btn-circle btn-outline btn-primary" href="https://www.linkedin.com/company/ieee-rvu/" aria-label="LinkedIn">
-        <span class="icon-linkedin size-5"></span>
-      </a>
+  <footer class="mt-auto border-t border-base-300">
+    <div class="footer grid-cols-2 sm:grid-cols-none sm:footer-horizontal container mx-auto px-4 py-12">
+      <aside class="col-span-2 sm:col-span-1">
+        <img src="/logo-light.svg" class="h-12 w-auto" width="263" height="48" loading="lazy" alt="RV University IEEE Student Branch" />
+        <p class="max-w-xs text-base-content/70">Advancing engineering, science and technology at RV University.</p>
+      </aside>
+      <nav aria-label="Explore">
+        <h2 class="footer-title">Explore</h2>
+        <a class="link link-hover" href="/about/">About</a>
+        <a class="link link-hover" href="/events/">Events</a>
+        <a class="link link-hover" href="/workshops/">Workshops</a>
+        <a class="link link-hover" href="/execom/">EXECOM</a>
+        <a class="link link-hover" href="/joinus/">Join us</a>
+      </nav>
+      <nav aria-label="Societies">
+        <h2 class="footer-title">Societies</h2>
+        <a class="link link-hover" href="/societies/">All societies</a>
+        <a class="link link-hover" href="/societies/cs/">Computer Society</a>
+        <a class="link link-hover" href="/societies/wie/">Women In Engineering</a>
+        <a class="link link-hover" href="/societies/aess/">AESS</a>
+      </nav>
+      <nav aria-label="Contact" class="col-span-2 sm:col-span-1">
+        <h2 class="footer-title">Contact</h2>
+        <a class="link link-hover inline-flex items-center gap-2" href="mailto:ieee@rvu.edu.in"><span aria-hidden="true" class="icon text-xl">mail</span> ieee@rvu.edu.in</a>
+        <a class="link link-hover inline-flex items-center gap-2" href="https://www.instagram.com/ieee.rvu"><span aria-hidden="true" class="icon-instagram size-5"></span> Instagram</a>
+        <a class="link link-hover inline-flex items-center gap-2" href="https://www.linkedin.com/company/ieee-rvu/"><span aria-hidden="true" class="icon-linkedin size-5"></span> LinkedIn</a>
+      </nav>
     </div>
-    <p>Copyright © 2026 - All rights reserved</p>
+    <p class="border-t border-base-300 px-4 py-6 text-center text-sm text-base-content/70">Copyright © 2026 - All rights reserved</p>
   </footer>
   <script src="/space-animation.js"></script>
 </body>

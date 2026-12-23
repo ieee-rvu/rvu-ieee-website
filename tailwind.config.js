@@ -41,6 +41,8 @@ module.exports = {
 
           "base-100": "#1a2e37",
 
+          "base-200": "#0f1c22",
+
           info: "#3b82f6",
 
           success: "#22c55e",

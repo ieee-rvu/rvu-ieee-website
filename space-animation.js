@@ -4,9 +4,9 @@
     const canvas = document.createElement("canvas");
     const ctx = canvas.getContext("2d");
     canvas.style.display = "block";
-    container.appendChild(canvas);
+    container.prepend(canvas);
 
-    const STAR_COUNT = 700;
+    const STAR_COUNT = 900;
     const NEAR = 200;
     const FAR = 1000;
     const SPREAD = 1000;
@@ -17,17 +17,19 @@
     let frame = null;
     let last = 0;
 
+    // Wide heroes get a wider field, so the stars reach both edges
+    const spreadX = () => (Math.random() - 0.5) * SPREAD * Math.max(1, container.offsetWidth / container.offsetHeight / 1.6);
     const spread = () => (Math.random() - 0.5) * SPREAD;
     const depth = () => NEAR + Math.random() * (FAR - NEAR);
 
     const stars = Array.from({ length: STAR_COUNT }, () => ({
-        x: spread(), y: spread(), z: depth(), opacity: Math.random()
+        x: spreadX(), y: spread(), z: depth(), opacity: Math.random()
     }));
 
     function newShootingStar() {
         const angle = Math.random() * Math.PI * 2;
         const length = 50 + Math.random() * 100;
-        const x = spread();
+        const x = spreadX();
         const y = spread();
         return {
             x, y, z: depth(),
@@ -58,7 +60,7 @@
         for (const star of stars) {
             star.z -= SPEED * step;
             if (star.z < NEAR) {
-                star.x = spread();
+                star.x = spreadX();
                 star.y = spread();
                 star.z = FAR;
             }

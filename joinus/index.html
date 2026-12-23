@@ -13,8 +13,6 @@
   <meta property="og:description" content="Join the IEEE Student Branch at RV University: membership benefits and how to sign up." />
   <meta property="og:url" content="https://ieee-rvu.org.in/joinus/" />
   <meta property="og:image" content="https://ieee-rvu.org.in/favicon_io/android-chrome-512x512.png" />
-  <link rel="stylesheet" href="/style.css" />
-  <link rel="stylesheet" href="/output.css" />
   <link rel="apple-touch-icon" sizes="180x180" href="/favicon_io/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon_io/favicon-32x32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon_io/favicon-16x16.png" />
@@ -24,85 +22,91 @@
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&family=Oxanium:wght@200..800&display=swap" />
   <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=airwave,anchor,badge,calendar_month,center_focus_strong,code,computer,connect_without_contact,diversity_3,domain,download,engineering,event,flight,group,groups,handshake,language,library_books,lightbulb,link,linked_services,mail,person_search,radar,rocket_launch,school,shield,smart_toy,work&display=block" />
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=airwave,badge,calendar_month,code,computer,connect_without_contact,diversity_3,domain,download,engineering,event,flight,group,groups,handshake,library_books,lightbulb,mail,person_search,radar,rocket_launch,school,shield,smart_toy,work&display=block" />
   <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=article,checklist,event,group_add,how_to_reg,interests,language,library_books,mail,open_in_new,person_add,public,trending_up,web&display=block" />
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=article,checklist,event,group_add,how_to_reg,interests,library_books,mail,open_in_new,person_add,public,trending_up,web&display=block" />
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/output.css" />
 </head>
 
-<body class="bg-black font-o p-1">
-  <!-- Navbar (kept same as original) -->
-  <div class="font-o">
-    <div class="navbar bg-black">
-      <div class="navbar-start">
-        <div class="dropdown">
-          <div tabindex="0" role="button" class="btn btn-ghost lg:hidden">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
-              stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h8m-8 6h16" />
-            </svg>
-          </div>
-          <ul tabindex="0" class="menu menu-sm dropdown-content bg-base-100 rounded-box z-[1] mt-3 w-52 p-2 shadow">
-            <li><a href="/about/">About</a></li>
-            <li>
-              <a>Activities</a>
-              <ul class="p-2">
-                <li><a href="/events/">Events</a></li>
-                <li><a href="/workshops/">Workshops</a></li>
-              </ul>
-            </li>
-            <li>
-              <a href="/societies/">Societies</a>
-            </li>
-            <li><a href="/execom/">EXECOM</a></li>
-            <li><a href="/joinus/">Join us</a></li>
-          </ul>
-        </div>
-        <a href="/" class="btn btn-outline btn-neutral bg-white rounded-lg p-1 m-1">
-          <img src="/logo-2.svg" class="h-10 w-54" alt="IEEE RVU Logo" />
+<body class="flex min-h-screen flex-col bg-black font-o">
+  <header class="sticky top-0 z-50 border-b border-base-100 bg-black">
+    <nav class="navbar container mx-auto px-4" aria-label="Main">
+      <div class="navbar-start w-auto grow lg:w-1/2">
+        <a href="/">
+          <img src="/logo-light.svg" class="h-10 w-auto" width="219" height="40" alt="RV University IEEE Student Branch, home" />
         </a>
       </div>
       <div class="navbar-center hidden lg:flex">
         <ul class="menu menu-horizontal px-1">
-          <li><a href="/about/">About</a></li>
-          <li>
-            <details>
-              <summary>Activities</summary>
-              <ul class="p-2">
+            <li><a href="/about/">About</a></li>
+            <li>
+              <details name="nav">
+                <summary>Activities</summary>
+                <ul class="p-2 z-10 w-max">
+                  <li><a href="/events/">Events</a></li>
+                  <li><a href="/workshops/">Workshops</a></li>
+                </ul>
+              </details>
+            </li>
+            <li>
+              <details name="nav">
+                <summary>Societies</summary>
+                <ul class="p-2 z-10 w-max">
+                  <li><a href="/societies/">All societies</a></li>
+                  <li><a href="/societies/cs/">Computer Society</a></li>
+                  <li><a href="/societies/wie/">Women In Engineering</a></li>
+                  <li><a href="/societies/aess/">AESS</a></li>
+                </ul>
+              </details>
+            </li>
+            <li><a href="/execom/">EXECOM</a></li>
+        </ul>
+      </div>
+      <div class="navbar-end w-auto gap-2 lg:w-1/2">
+        <a class="btn btn-primary btn-sm hidden sm:inline-flex" href="/joinus/">Join us</a>
+        <div class="dropdown dropdown-end lg:hidden">
+          <div tabindex="0" role="button" class="btn btn-ghost btn-square" aria-label="Open menu">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </div>
+          <ul tabindex="0" class="menu dropdown-content z-10 mt-3 w-64 rounded-box bg-base-100 p-2 shadow-xl">
+            <li><a href="/about/">About</a></li>
+            <li>
+              <span class="menu-title">Activities</span>
+              <ul>
                 <li><a href="/events/">Events</a></li>
                 <li><a href="/workshops/">Workshops</a></li>
               </ul>
-            </details>
-          </li>
-          <li>
-            <a href="/societies/">Societies</a>
-          </li>
-          <li><a href="/execom/">EXECOM</a></li>
-        </ul>
+            </li>
+            <li>
+              <span class="menu-title">Societies</span>
+              <ul>
+                <li><a href="/societies/">All societies</a></li>
+                <li><a href="/societies/cs/">Computer Society</a></li>
+                <li><a href="/societies/wie/">Women In Engineering</a></li>
+                <li><a href="/societies/aess/">AESS</a></li>
+              </ul>
+            </li>
+            <li><a href="/execom/">EXECOM</a></li>
+            <li><a href="/joinus/" class="text-primary" aria-current="page">Join us</a></li>
+          </ul>
+        </div>
       </div>
-      <div class="navbar-end hidden lg:flex">
-        <a class="btn btn-outline btn-primary" href="/joinus/">Join us</a>
-      </div>
-    </div>
-  </div>
+    </nav>
+  </header>
 
-  <!-- Hero Section -->
-  <div class="hero min-h-screen" id="gradie">
-    <div class="hero-overlay bg-opacity-60"></div>
-    <div class="hero-content text-center text-neutral-content">
-      <div class="max-w-md">
-        <h1 class="mb-5 text-5xl font-bold font-f text-bg-base">
-          JOIN IEEE TODAY
-        </h1>
-        <p class="mb-5 text-xl">
-          Elevate Your Future in Technology and Engineering
-        </p>
-      </div>
+  <div id="space-animation" class="page-hero">
+    <div class="relative max-w-3xl">
+      <h1 class="font-f text-3xl font-bold text-white md:text-5xl">Join IEEE Today</h1>
+      <p class="mt-4 text-lg text-base-content">Elevate your future in technology and engineering</p>
     </div>
   </div>
 
   <!-- Benefits Section -->
   <div class="container mx-auto px-4 py-16">
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 ">
+    <div class="card-row">
       <!-- Exclusive Resources -->
       <div class="card bg-base-100 shadow-xl hover:shadow-primary transition-all duration-300">
         <div class="card-body items-center text-center">
@@ -167,22 +171,20 @@
     <!-- Call to Action -->
     <div class="text-center mt-16">
       <div class="max-w-md mx-auto">
-        <h3 class="text-2xl mb-4">Ready to Join?</h3>
-        <p class="mb-8">Registration for IEEE RVU SB are open. Join Today!</p>
-        <button class="btn btn-success btn-lg mb-4"
-          onclick="window.open('https://forms.gle/njak4oJQHcN9Gh3w6', '_blank')">
-          <span class="material-symbols-rounded mr-2">how_to_reg</span>
-          Registerations Open!!!
-        </button>
+        <h2 class="mb-4 text-3xl font-bold text-primary">Ready to Join?</h2>
+        <p class="mb-8">Registrations for IEEE RVU SB are open.</p>
+        <a class="btn btn-primary btn-lg mb-4" href="https://forms.gle/njak4oJQHcN9Gh3w6" target="_blank" rel="noopener">
+          <span class="material-symbols-rounded">how_to_reg</span>
+          Register now
+        </a>
       </div>
-      <tiny class="text-white font-bold">*Note: You will be required to use @rvu.edu.in ID to fill the
-        form.</tiny>
+      <p class="text-sm">Note: you need an @rvu.edu.in ID to fill in the form.</p>
     </div>
   </div>
   <!-- Registration Guide Section -->
   <div class="container mx-auto px-4 py-16">
-    <div class="text-center mb-12 bg-primary p-8 rounded font-o text-black">
-      <h2 class="text-4xl font-bold mb-4">How to Register with IEEE</h2>
+    <div class="text-center mb-12">
+      <h2 class="text-3xl font-bold text-primary mb-4">How to Register with IEEE</h2>
       <p class=" max-w-3xl mx-auto">
         Follow these steps to become an IEEE member and unlock a world of
         technological opportunities.
@@ -231,45 +233,41 @@
 
     <!-- Helpful Links -->
     <div class="text-center mt-16">
-      <h3 class="text-2xl mb-6 text-white">Helpful IEEE Links</h3>
+      <h3 class="mb-6 text-2xl font-bold text-white">Helpful IEEE Links</h3>
       <div class="flex flex-wrap justify-center gap-4">
         <a href="https://www.ieee.org/membership/join/index.html" class="btn btn-outline btn-primary" target="_blank">
-          <span class="material-symbols-rounded mr-2">open_in_new</span>
+          <span class="material-symbols-rounded">open_in_new</span>
           Membership Registration
         </a>
-        <a href="https://www.ieee.org/membership/benefits/index.html" class="btn btn-outline btn-secondary"
+        <a href="https://www.ieee.org/membership/benefits/index.html" class="btn btn-outline btn-primary"
           target="_blank">
-          <span class="material-symbols-rounded mr-2">interests</span>
+          <span class="material-symbols-rounded">interests</span>
           Membership Benefits
         </a>
-        <a href="https://spectrum.ieee.org/" class="btn btn-outline btn-accent" target="_blank">
-          <span class="material-symbols-rounded mr-2">article</span>
+        <a href="https://spectrum.ieee.org/" class="btn btn-outline btn-primary" target="_blank">
+          <span class="material-symbols-rounded">article</span>
           IEEE Spectrum
         </a>
       </div>
     </div>
   </div>
   <!-- Footer -->
-  <footer class="footer footer-center p-5 bg-black text-base-content rounded">
-    <div class="flex justify-center gap-4 my-1">
-      <button class="btn btn-circle btn-outline btn-primary">
-        <a class="material-symbols-outlined" href="/">language</a>
-      </button>
-      <button class="btn btn-circle btn-outline btn-primary">
-        <a class="material-symbols-outlined" href="mailto:ieee@rvu.edu.in">mail</a>
-      </button>
-      <button class="btn btn-circle btn-outline btn-primary">
-        <a class="material-symbols-outlined" href="https://www.instagram.com/ieee.rvu">center_focus_strong</a>
-      </button>
-      <button class="btn btn-circle btn-outline btn-primary">
-        <a class="material-symbols-outlined" href="https://www.linkedin.com/company/ieee-rvu/">linked_services</a>
-      </button>
+  <footer class="footer footer-center mt-auto border-t border-base-100 bg-black px-4 py-10 text-base-content">
+    <img src="/logo-light.svg" class="h-14 w-auto" width="307" height="56" alt="RV University IEEE Student Branch" />
+    <div class="flex justify-center gap-4">
+      <a class="btn btn-circle btn-outline btn-primary" href="mailto:ieee@rvu.edu.in" aria-label="Email us">
+        <span class="material-symbols-outlined">mail</span>
+      </a>
+      <a class="btn btn-circle btn-outline btn-primary" href="https://www.instagram.com/ieee.rvu" aria-label="Instagram">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" /></svg>
+      </a>
+      <a class="btn btn-circle btn-outline btn-primary" href="https://www.linkedin.com/company/ieee-rvu/" aria-label="LinkedIn">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.128 2.062 2.062 0 0 1 0 4.128zm1.782 13.019H3.555V9h3.564v11.452z" /></svg>
+      </a>
     </div>
-    <div>
-      <img src="/logo-2.svg" class="h-20 w-auto" alt="IEEE RVU Logo" />
-      <p>Copyright © 2026 - All rights reserved</p>
-    </div>
+    <p>Copyright © 2026 - All rights reserved</p>
   </footer>
+  <script src="/space-animation.js"></script>
 </body>
 
 </html>

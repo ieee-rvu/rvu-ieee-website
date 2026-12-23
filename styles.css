@@ -1,3 +1,51 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  /* daisyUI paints the root in base-100, which showed as a strip under short pages */
+  :root {
+    background-color: #000;
+  }
+}
+
+@layer components {
+  .page-hero {
+    @apply relative flex min-h-[320px] text-balance items-center justify-center overflow-hidden px-4 py-16 text-center;
+    background: linear-gradient(theme("colors.base-100"), #000);
+  }
+
+  .page-hero-home {
+    @apply min-h-[60vh];
+    background: #000;
+  }
+
+  .page-hero canvas {
+    @apply absolute inset-0;
+  }
+
+  /* Cards that wrap with the last row centred */
+  .card-row {
+    @apply flex flex-wrap justify-center gap-8;
+  }
+
+  .card-row > .card {
+    @apply w-full md:w-[calc(50%-1rem)] lg:w-[calc((100%-4rem)/3)];
+  }
+
+  .event-slides {
+    @apply aspect-[3/2] overflow-hidden rounded-2xl bg-base-200;
+  }
+
+  .event-slide {
+    @apply hidden h-full;
+  }
+
+  .event-slide.active {
+    @apply block;
+  }
+
+  .event-slide img {
+    @apply h-full w-full object-contain;
+  }
+}
